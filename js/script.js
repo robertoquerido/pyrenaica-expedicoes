@@ -1,0 +1,390 @@
+/* ----- INTERAÇÕES DO SITE
+ * Menu, vídeo de abertura, animações, calendário, carrossel e modais.
+ * Para editar relatos e galerias, use expedicoes.js.
+ */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Playback is local, silent and suspended outside the opening section.
+const heroVideo = document.querySelector('#hero-video');
+const videoToggle = document.querySelector('.video-toggle');
+if (heroVideo && videoToggle) {
+  // Add new filenames here when adding footage to assets/videos.
+  const videoFiles = [
+    '0409 (2).mp4',
+    '0506 (2).mov',
+    '0707.mp4',
+    '0726 (3).mov',
+    'Agos.mov',
+    'PICO DO STO AGOSTINHO 2.mp4',
+    'PICO DO STO AGOSTINHO.mp4',
+    'Pico STO AGOSTINHO 3.mp4',
+    'Retro com pp .mp4'
+  ];
+  // Shuffle once per page load, keeping a fallback order for unsupported files.
+  for (let index = videoFiles.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [videoFiles[index], videoFiles[randomIndex]] = [videoFiles[randomIndex], videoFiles[index]];
+  }
+  let videoIndex = 0;
+  heroVideo.dataset.src = `assets/videos%20header/${encodeURIComponent(videoFiles[videoIndex])}`;
+  let requested = !reducedMotion.matches && !navigator.connection?.saveData;
+  let inView = true;
+  let failed = false;
+  let attempt = 0;
+  function updateVideoLabel() {
+    videoToggle.textContent = heroVideo.paused ? 'Reproduzir vídeo' : 'Pausar vídeo';
+  }
+  function syncVideo() {
+    const currentAttempt = ++attempt;
+    if (!requested || !inView || document.hidden || failed) {
+      heroVideo.pause();
+      return;
+    }
+    if (!heroVideo.getAttribute('src')) heroVideo.src = heroVideo.dataset.src;
+    heroVideo.muted = true;
+    heroVideo.play().catch(() => {
+      if (currentAttempt !== attempt || failed) return;
+      requested = false;
+      updateVideoLabel();
+    });
+  }
+  videoToggle.hidden = false;
+  videoToggle.addEventListener('click', () => {
+    requested = heroVideo.paused;
+    syncVideo();
+  });
+  heroVideo.addEventListener('playing', () => {
+    heroVideo.classList.add('ready');
+    updateVideoLabel();
+  });
+  heroVideo.addEventListener('pause', updateVideoLabel);
+  heroVideo.addEventListener('error', () => {
+    ++attempt;
+    heroVideo.classList.remove('ready');
+    videoIndex++;
+    if (videoIndex >= videoFiles.length) {
+      failed = true;
+      videoToggle.hidden = true;
+      return;
+    }
+    heroVideo.removeAttribute('src');
+    heroVideo.dataset.src = `assets/videos%20header/${encodeURIComponent(videoFiles[videoIndex])}`;
+    updateVideoLabel();
+    syncVideo();
+  });
+  document.addEventListener('visibilitychange', syncVideo);
+  reducedMotion.addEventListener('change', () => {
+    requested = !reducedMotion.matches && !navigator.connection?.saveData;
+    syncVideo();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      syncVideo();
+    }, {threshold:0}).observe(document.querySelector('.hero'));
+  }
+  syncVideo();
+}
+const header = document.querySelector('.header');
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+function closeMenu() { menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu'); navigation.classList.remove('open'); }
+menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); navigation.classList.toggle('open', open); });
+navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => { if(event.key === 'Escape' && navigation.classList.contains('open')) {closeMenu(); menuButton.focus();} });
+window.matchMedia('(min-width: 1101px)').addEventListener('change', closeMenu);
+if ('IntersectionObserver' in window) {
+  document.querySelectorAll('.principles, .experience-grid, .photo-grid').forEach(group => {
+    [...group.children].forEach((element, index) => element.style.setProperty('--reveal-delay', `${index * 110}ms`));
+  });
+  document.querySelectorAll('.hero-content > *').forEach((element, index) => {
+    element.classList.add('reveal');
+    element.style.setProperty('--reveal-delay', `${index * 100}ms`);
+  });
+  document.documentElement.classList.add('motion');
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  // Keyboard navigation must never leave a focused control visually hidden.
+  document.addEventListener('focusin', event => event.target.closest('.reveal')?.classList.add('visible'));
+}
+const layers = [...document.querySelectorAll('.parallax')];
+let scheduled = false;
+let scrollRange = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+let parallaxGeometry = [];
+// No celular, WhatsApp aparece após 40% da abertura. No desktop, usa-se o link do cabeçalho.
+const floatingWhatsapp = document.querySelector('.whatsapp-float');
+const openingSection = document.querySelector('.hero');
+function measureScrollGeometry() {
+  scrollRange = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  parallaxGeometry = layers.map(layer => {
+    const bounds = layer.parentElement.getBoundingClientRect();
+    const top = bounds.top + window.scrollY;
+    return { layer, top, bottom: top + bounds.height, speed: Number(layer.dataset.speed) || 0 };
+  });
+  scheduleScroll();
+}
+function updateScroll() {
+  floatingWhatsapp.hidden = window.innerWidth > 700 || window.scrollY < openingSection.offsetHeight * .4;
+  header.classList.toggle('scrolled', window.scrollY > 80);
+  header.style.setProperty('--reading-progress', scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0);
+  parallaxGeometry.forEach(({layer, top, bottom, speed}) => {
+    if (reducedMotion.matches || window.innerWidth <= 700) { layer.style.transform = ''; return; }
+    if (bottom > window.scrollY && top < window.scrollY + innerHeight) {
+      layer.style.transform = `translate3d(0,${(window.scrollY - top) * speed}px,0)`;
+    }
+  });
+  scheduled = false;
+}
+function scheduleScroll() { if(!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }
+window.addEventListener('scroll', scheduleScroll, {passive:true});
+window.addEventListener('resize', measureScrollGeometry, {passive:true});
+window.addEventListener('load', measureScrollGeometry, {once:true});
+reducedMotion.addEventListener('change', scheduleScroll);
+measureScrollGeometry();
+updateScroll();
+const experiences = {
+  trekking: {title:'Trekkings contemplativos', description:'Um convite para caminhar com presença, observar a paisagem e viver o percurso. Cada roteiro terá informações sobre duração, dificuldade, preparação e ponto de encontro.'},
+  exclusivo: {title:'Roteiros exclusivos', description:'Experiências com a identidade da Pyrenaica. Em breve, você poderá conhecer os destinos, a proposta de cada viagem e os detalhes para planejar seu próximo caminho.'},
+  foto: {title:'Expedições fotográficas', description:'O encontro entre a natureza e a fotografia faz parte da Pyrenaica. A proposta e o formato de cada expedição serão apresentados junto aos próximos roteiros.'}
+};
+// ----- TEXTO DE EXEMPLO DOS SERVIÇOS
+// Quatro parágrafos para testar o layout; substituir pelo conteúdo definitivo.
+const experienceParagraphs = [
+  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent vitae nibh vitae justo facilisis tincidunt. Integer feugiat, sapien sit amet viverra consequat, lorem arcu posuere ligula, non faucibus neque velit sed massa. Suspendisse potenti. Sed quis lectus at augue consequat dignissim. Curabitur vitae turpis vel nibh tempus posuere. Donec interdum, metus sed pretium fermentum, neque tortor vestibulum erat, vel ullamcorper sem neque vitae est.',
+  'Aliquam erat volutpat. Nulla facilisi. Maecenas consectetur, est vitae tincidunt consequat, lacus massa pretium mauris, id suscipit lectus libero nec augue. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Fusce faucibus augue sed risus consequat, ut facilisis sapien pellentesque. Aenean in nunc at nisl dignissim elementum. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae. Proin vitae sem at lacus malesuada tempus.',
+  'Vestibulum sed arcu sed sapien eleifend consequat. Vivamus porta augue vitae dolor posuere, non convallis massa sollicitudin. Nunc tincidunt, erat quis vulputate imperdiet, tortor lorem commodo ipsum, nec tincidunt turpis tellus sed magna. Nam hendrerit ante a mi volutpat, sit amet faucibus elit facilisis. Quisque commodo sem sed libero ornare, vitae consequat enim tristique. Duis placerat lorem sit amet risus egestas, ut fermentum neque faucibus. Integer consequat tellus at sapien tincidunt, vel viverra massa consectetur.',
+  'Donec aliquet lacus quis sapien tincidunt, quis pretium augue pellentesque. Ut condimentum libero ut ligula interdum, vitae viverra erat gravida. Mauris volutpat, enim sed tincidunt placerat, neque velit ullamcorper arcu, eget interdum lorem quam vitae risus. Sed blandit magna vitae ipsum gravida, non molestie mi scelerisque. In hac habitasse platea dictumst. Etiam tincidunt sem eu mauris viverra, a vulputate elit sodales. Cras a ligula id lacus tincidunt imperdiet. Nam posuere neque ut arcu volutpat, in interdum lorem consectetur.'
+];
+
+const experienceDialog = document.querySelector('#experience-dialog');
+experienceDialog.setAttribute('aria-labelledby','dialog-title');
+// Mantém o modal proporcional à área de conteúdo, mesmo ao redimensionar a tela.
+function sizeExperienceDialog() {
+  const contentWidth = document.querySelector('.experience-grid').getBoundingClientRect().width;
+  document.querySelectorAll('.content-modal').forEach(dialog => dialog.style.setProperty('--experience-modal-width', `${contentWidth * .75}px`));
+}
+window.addEventListener('resize', sizeExperienceDialog);
+sizeExperienceDialog();
+
+let pageScrollBeforeDialog = 0;
+function openDialog(dialog) {
+  pageScrollBeforeDialog = window.scrollY;
+  document.body.style.top = `-${pageScrollBeforeDialog}px`;
+  document.body.classList.add('locked');
+  dialog.showModal();
+}
+document.querySelectorAll('[data-experience]').forEach(button => button.addEventListener('click', () => {
+  const content = experiences[button.dataset.experience];
+  document.querySelector('#dialog-title').textContent = content.title;
+  const story = document.querySelector('#dialog-description');
+  const storyNodes = [];
+  experienceParagraphs.forEach((text, index) => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = index === 0 ? `${content.description} ${text}` : text;
+    storyNodes.push(paragraph);
+    if (index === 1) {
+      const figure = document.createElement('figure');
+      const photo = document.createElement('img');
+      photo.src = 'assets/fotos/DJI_0046.JPG';
+      photo.alt = 'Vista de uma crista rochosa entre montanhas e nuvens';
+      photo.width = 1200;
+      photo.height = 675;
+      photo.decoding = 'async';
+      figure.append(photo);
+      storyNodes.push(figure);
+    }
+  });
+  story.replaceChildren(...storyNodes);
+  const contact = document.querySelector('#experience-whatsapp');
+  const url = new URL(contact.href);
+  url.searchParams.set('text', `Olá! Gostaria de saber mais sobre ${content.title.toLowerCase()} da Pyrenaica.`);
+  contact.href = url.href;
+  sizeExperienceDialog();
+  openDialog(experienceDialog);
+  experienceDialog.scrollTop = 0;
+}));
+// Galeria da seção 05: abre a fotografia selecionada e permite percorrer o acervo.
+const photoButtons = [...document.querySelectorAll('.photo-grid [data-photo]')];
+const photoDialog = document.querySelector('#photo-dialog');
+const expandedPhoto = document.querySelector('#expanded-photo');
+const photoCaption = document.querySelector('#photo-caption');
+const photoCount = document.querySelector('#photo-count');
+let activePhotoIndex = 0;
+
+function showPhoto(index) {
+  if (!photoButtons.length) return;
+  activePhotoIndex = (index + photoButtons.length) % photoButtons.length;
+  const button = photoButtons[activePhotoIndex];
+  const image = button.querySelector('img');
+  expandedPhoto.src = image.currentSrc || image.src;
+  expandedPhoto.alt = image.alt;
+  photoCaption.textContent = button.dataset.caption || 'Acervo Pyrenaica Expedições';
+  photoCount.textContent = `${String(activePhotoIndex + 1).padStart(2, '0')} / ${String(photoButtons.length).padStart(2, '0')}`;
+}
+
+document.addEventListener('click', event => {
+  const button = event.target.closest('.photo-grid [data-photo]');
+  if (!button) return;
+  activePhotoIndex = photoButtons.indexOf(button);
+  showPhoto(activePhotoIndex);
+  openDialog(photoDialog);
+});
+document.querySelector('#photo-previous')?.addEventListener('click', () => showPhoto(activePhotoIndex - 1));
+document.querySelector('#photo-next')?.addEventListener('click', () => showPhoto(activePhotoIndex + 1));
+document.addEventListener('keydown', event => {
+  if (!photoDialog?.open) return;
+  if (event.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
+  if (event.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
+});
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    const rect = dialog.getBoundingClientRect();
+    if (event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (document.querySelector('dialog[open]')) return;
+    document.body.classList.remove('locked');
+    document.body.style.removeProperty('top');
+    window.scrollTo({ top: pageScrollBeforeDialog, behavior: 'instant' });
+  });
+});
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+// Month filtering stays independent of the experience-category filters.
+const calendarMonths = [...document.querySelectorAll('[data-calendar-month]')];
+const monthButtons = [...document.querySelectorAll('[data-month]')];
+const calendarObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.calendar-event').forEach((event, index) => {
+      event.style.setProperty('--event-delay', `${index * 85}ms`);
+      event.classList.add('calendar-enter');
+    });
+    calendarObserver.unobserve(entry.target);
+  });
+}, {threshold: .12}) : null;
+calendarMonths.forEach(month => calendarObserver?.observe(month));
+monthButtons.forEach(button => button.addEventListener('click', () => {
+  monthButtons.forEach(item => {
+    item.classList.toggle('active', item === button);
+    item.setAttribute('aria-pressed', String(item === button));
+  });
+  calendarMonths.forEach(month => { month.hidden = button.dataset.month !== 'all' && month.dataset.calendarMonth !== button.dataset.month; });
+  const visibleMonths = calendarMonths.filter(month => !month.hidden);
+  const count = visibleMonths.reduce((total, month) => total + month.querySelectorAll('.calendar-event').length, 0);
+  document.querySelector('#calendar-status').textContent = `${count} ${count === 1 ? 'saída de referência' : 'saídas de referência'} · ${button.dataset.month === 'all' ? `${visibleMonths.length} meses` : button.textContent}`;
+  measureScrollGeometry();
+}));
+
+// Recalculate reading progress after the calendar changes the page height.
+document.querySelector('.calendar-disclosure')?.addEventListener('toggle', measureScrollGeometry);
+
+// Duplicate visual sets keep touch scrolling and both arrows continuous.
+const memoryTrack = document.querySelector('#memory-track');
+if (memoryTrack) {
+  const originals = [...memoryTrack.children];
+  const count = originals.length;
+  function copySet() {
+    const fragment = document.createDocumentFragment();
+    originals.forEach(item => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelector('button').tabIndex = -1;
+      fragment.append(clone);
+    });
+    return fragment;
+  }
+  memoryTrack.prepend(copySet());
+  memoryTrack.append(copySet());
+  // Clarão suave na saída: volta ao tom original e cancela se o mouse retornar.
+  memoryTrack.querySelectorAll('.memory-card').forEach(card => {
+    card.addEventListener('pointerenter', () => card.classList.remove('is-leaving'));
+    card.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'touch' || reducedMotion.matches) return;
+      card.classList.add('is-leaving');
+    });
+    card.addEventListener('animationend', event => {
+      if (event.animationName === 'memoryExitWash') card.classList.remove('is-leaving');
+    });
+  });
+
+  let step = 0;
+  let settling;
+  let repositionFrame;
+  function jumpTo(left) {
+    cancelAnimationFrame(repositionFrame);
+    memoryTrack.classList.add('is-repositioning');
+    memoryTrack.scrollTo({left, behavior:'instant'});
+    repositionFrame = requestAnimationFrame(() => memoryTrack.classList.remove('is-repositioning'));
+  }
+  function measureMemory() {
+    const previousIndex = step ? Math.round(memoryTrack.scrollLeft / step) % count : 0;
+    step = originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(memoryTrack).gap);
+    jumpTo((count + previousIndex) * step);
+  }
+  function normalizeMemory() {
+    const span = count * step;
+    const left = memoryTrack.scrollLeft;
+    if (left < span - 1) jumpTo(left + span);
+    else if (left >= 2 * span - 1) jumpTo(span + Math.max(0, left - 2 * span));
+  }
+  function moveMemory(direction) {
+    normalizeMemory();
+    memoryTrack.scrollBy({left:direction * step, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+  document.querySelectorAll('[data-memory-direction]').forEach(button => {
+    button.disabled = false;
+    button.addEventListener('click', () => moveMemory(Number(button.dataset.memoryDirection)));
+  });
+  memoryTrack.addEventListener('scroll', () => {
+    clearTimeout(settling);
+    settling = setTimeout(normalizeMemory, 180);
+  }, {passive:true});
+  memoryTrack.addEventListener('keydown', event => {
+    if (event.target !== memoryTrack || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    moveMemory(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  window.addEventListener('resize', measureMemory);
+  measureMemory();
+}
+
+// ----- MODAL DAS EXPEDIÇÕES (dados em expedicoes.js)
+const memoryDialog = document.querySelector('#memory-dialog');
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-memory]');
+  if (!button) return;
+  const entry = archiveEntries[Number(button.dataset.memory)];
+  if (!entry) return;
+  document.querySelector('#memory-dialog-title').textContent = entry.name;
+  document.querySelector('#memory-date').textContent = entry.date;
+  const cover = document.querySelector('#memory-cover');
+  const coverPhoto = entry.photos[0];
+  cover.src = coverPhoto.file;
+  cover.alt = coverPhoto.caption;
+  const story = document.querySelector('#memory-story');
+  story.replaceChildren(...entry.story.map(text => {
+    const paragraph = document.createElement('p'); paragraph.textContent = text; return paragraph;
+  }));
+  const gallery = document.querySelector('#memory-gallery');
+  gallery.replaceChildren(...entry.photos.map(({file, caption}) => {
+    const figure = document.createElement('figure');
+    const photo = document.createElement('img');
+    photo.src = file;
+    photo.alt = caption; photo.loading = 'lazy'; photo.decoding = 'async';
+    const label = document.createElement('figcaption'); label.textContent = caption;
+    figure.append(photo, label); return figure;
+  }));
+  const video = document.querySelector('#memory-video');
+  document.querySelector('#memory-film').hidden = !entry.video;
+  if (entry.video) {
+    video.src = entry.video;
+    video.poster = cover.src;
+  }
+  openDialog(memoryDialog);
+  memoryDialog.scrollTop = 0;
+});
+memoryDialog.addEventListener('close', () => {
+  const video = document.querySelector('#memory-video');
+  video.pause(); video.removeAttribute('src'); video.load();
+});
