@@ -2454,6 +2454,7 @@ h2 {
 }
 
 .calendar-filters {
+    gap: 2px;
     margin-bottom: 17px;
 }
 
@@ -2948,6 +2949,39 @@ h2 {
     background: var(--gold);
     border-color: var(--gold);
     color: var(--pine);
+}
+
+/* Filtros minimalistas: seleção indicada por texto e um traço ocre. */
+.expedition-calendar .calendar-filters button {
+    position: relative;
+    padding: 6px 8px 8px;
+    border-color: transparent;
+    border-radius: 0;
+    background: transparent;
+    color: rgb(244 241 234 / .76);
+    font-size: 12px;
+}
+
+.expedition-calendar .calendar-filters button:hover {
+    border-color: transparent;
+    background: rgb(255 255 255 / .06);
+    color: var(--paper);
+}
+
+.expedition-calendar .calendar-filters button.active {
+    border-color: transparent;
+    background: transparent;
+    color: var(--gold);
+}
+
+.expedition-calendar .calendar-filters button.active::after {
+    position: absolute;
+    right: 8px;
+    bottom: 2px;
+    left: 8px;
+    height: 1px;
+    background: var(--gold);
+    content: '';
 }
 
 .calendar-event.has-photo {
@@ -4036,11 +4070,12 @@ dialog > p:not(.eyebrow) {
 }
 .route-difficulty-bars i.active { background: var(--gold); }
 .route-dialog .dialog-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    float: none;
-    margin: 0;
+    position: sticky;
+    top: 12px;
+    right: auto;
+    float: right;
+    z-index: 5;
+    margin: -34px -34px -10px 12px;
     transform: none;
     border-color: rgb(244 241 234 / 0.55);
     background: rgb(0 0 0 / 0.24);
@@ -4352,6 +4387,10 @@ dialog > p:not(.eyebrow) {
 }
 .route-contact span { font-size: 20px; }
 @media(max-width:700px) {
+    .route-dialog .dialog-close {
+        top: 10px;
+        margin: -18px -10px -26px 12px;
+    }
     .route-cover {
         width: calc(100% + 48px);
         height: 250px;

@@ -444,9 +444,9 @@ document.querySelectorAll('dialog').forEach(dialog => {
 });
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-// Month filtering stays independent of the experience-category filters.
+// Type filters show matching departures while preserving the calendar's month headings.
 const calendarMonths = [...document.querySelectorAll('[data-calendar-month]')];
-const monthButtons = [...document.querySelectorAll('[data-month]')];
+const calendarTourTypeButtons = [...document.querySelectorAll('[data-calendar-tour-filter]')];
 let activeTourType = 'all';
 const calendarObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -460,34 +460,31 @@ const calendarObserver = 'IntersectionObserver' in window ? new IntersectionObse
 }, {threshold: .12}) : null;
 calendarMonths.forEach(month => calendarObserver?.observe(month));
 function updateCalendarFilters() {
-  const activeMonthButton = monthButtons.find(button => button.getAttribute('aria-pressed') === 'true') || monthButtons[0];
-  const selectedMonth = activeMonthButton.dataset.month;
   calendarMonths.forEach(month => {
-    const matchesMonth = selectedMonth === 'all' || month.dataset.calendarMonth === selectedMonth;
     let visibleInMonth = 0;
     month.querySelectorAll('.calendar-event').forEach(event => {
       const matchesType = activeTourType === 'all' || event.dataset.tourType === activeTourType;
       event.hidden = !matchesType;
-      if (matchesMonth && matchesType) visibleInMonth += 1;
+      if (matchesType) visibleInMonth += 1;
     });
-    month.hidden = !matchesMonth || visibleInMonth === 0;
+    month.hidden = visibleInMonth === 0;
   });
   measureScrollGeometry();
 }
-monthButtons.forEach(button => button.addEventListener('click', () => {
-  monthButtons.forEach(item => {
-    item.classList.toggle('active', item === button);
-    item.setAttribute('aria-pressed', String(item === button));
-  });
-  updateCalendarFilters();
-}));
-navigation.querySelectorAll('[data-tour-filter]').forEach(link => link.addEventListener('click', () => {
-  activeTourType = link.dataset.tourFilter;
-  monthButtons.forEach((button, index) => {
-    const selected = index === 0;
+function setTourTypeFilter(type) {
+  activeTourType = type;
+  calendarTourTypeButtons.forEach(button => {
+    const selected = button.dataset.calendarTourFilter === type;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
+}
+calendarTourTypeButtons.forEach(button => button.addEventListener('click', () => {
+  setTourTypeFilter(button.dataset.calendarTourFilter);
+  updateCalendarFilters();
+}));
+navigation.querySelectorAll('[data-tour-filter]').forEach(link => link.addEventListener('click', () => {
+  setTourTypeFilter(link.dataset.tourFilter);
   const disclosure = document.querySelector('.calendar-disclosure');
   disclosure.open = true;
   updateCalendarFilters();
