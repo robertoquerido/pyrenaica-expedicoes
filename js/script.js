@@ -310,32 +310,21 @@ const condoririRoute = {
     </section>
   `
 };
-const generalRouteInfo = {
-  intro: 'Esta ficha reúne as informações do roteiro selecionado. Os detalhes específicos serão preenchidos com o percurso e a logística definidos pela Pyrenaica.',
-  facts: [
-    ['Duração', 'A confirmar'],
-    ['Dificuldade', 'A confirmar'],
-    ['Altitude máxima', 'A confirmar'],
-    ['Investimento', 'Consultar a equipe']
-  ],
-  body: '<section class="route-detail-section route-panel-generic"><h3>Sobre o passeio</h3><dl class="route-facts" id="route-facts"></dl><p>O roteiro detalhado, os pontos de interesse e o ritmo previsto serão apresentados quando as informações desta expedição forem definidas.</p></section><section class="route-detail-section route-panel-generic"><h3>Preparação e logística</h3><p>Dificuldade, duração, itens incluídos, equipamentos necessários e investimento serão informados junto à próxima saída.</p></section>'
-};
 function openRouteDetails(card) {
   const title = card.querySelector('.event-description h4').textContent.trim();
   const day = card.querySelector('.event-date strong').textContent.trim();
   const month = card.querySelector('.event-date > span').textContent.trim();
-  const nextDate = card.querySelector('.event-description p').textContent.trim();
   const routeType = card.dataset.tourType === 'international' ? 'EXPEDIÇÃO INTERNACIONAL' : 'ROTEIRO NACIONAL';
-  const detail = title.toLowerCase().includes('condoriri') ? condoririRoute : generalRouteInfo;
+  // Todos os cards usam o mesmo conteúdo-base enquanto os roteiros próprios são definidos.
+  const detail = condoririRoute;
   const cover = card.querySelector('.calendar-event-photo');
   document.querySelector('#route-category').textContent = routeType;
   document.querySelector('#route-dialog-title').textContent = title;
-  document.querySelector('#route-date').textContent = title.toLowerCase().includes('condoriri')
-    ? 'La Paz · Cordilheira Real · Isla del Sol · 11 dias'
-    : `Próxima saída: ${nextDate}`;
-  const isCondoriri = title.toLowerCase().includes('condoriri');
+  const monthNames = { MAI: 'maio', JUN: 'junho', JUL: 'julho', AGO: 'agosto', SET: 'setembro', DEZ: 'dezembro' };
+  const monthName = monthNames[month] || month.toLowerCase();
+  document.querySelector('#route-date').textContent = `${day} de ${monthName}`;
   const difficultyMeter = document.querySelector('#route-difficulty-meter');
-  difficultyMeter.hidden = !isCondoriri;
+  difficultyMeter.hidden = false;
   difficultyMeter.querySelectorAll('.route-difficulty-bars i').forEach((bar, index) => bar.classList.toggle('active', index < 8));
   document.querySelector('#route-details').innerHTML = detail.body;
   document.querySelector('#route-intro').textContent = detail.intro;
