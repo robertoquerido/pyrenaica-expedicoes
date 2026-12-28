@@ -189,9 +189,10 @@ reducedMotion.addEventListener('change', scheduleScroll);
 measureScrollGeometry();
 updateScroll();
 const experiences = {
-  trekking: {title:'Trekkings contemplativos', description:'Um convite para caminhar com presença, observar a paisagem e viver o percurso. Cada roteiro terá informações sobre duração, dificuldade, preparação e ponto de encontro.'},
-  exclusivo: {title:'Roteiros exclusivos', description:'Experiências com a identidade da Pyrenaica. Em breve, você poderá conhecer os destinos, a proposta de cada viagem e os detalhes para planejar seu próximo caminho.'},
-  foto: {title:'Expedições fotográficas', description:'O encontro entre a natureza e a fotografia faz parte da Pyrenaica. A proposta e o formato de cada expedição serão apresentados junto aos próximos roteiros.'}
+  datas: {title:'Datas comemorativas', description:'Roteiros exclusivos para celebrar datas especiais na montanha. Consulte as possibilidades com a Pyrenaica.'},
+  namorados: {title:'Dia dos Namorados', description:'Uma experiência a dois na montanha para celebrar o Dia dos Namorados. Consulte as possibilidades com a Pyrenaica.'},
+  'na-sua-data': {title:'Roteiros na sua data', description:'Planeje uma saída em uma data que combine com seu grupo. A equipe pode orientar sobre as opções e a disponibilidade.'},
+  acompanhamento: {title:'Acompanhamento fotográfico', description:'Um olhar fotográfico durante a experiência na montanha. Consulte a Pyrenaica para conhecer o formato do acompanhamento.'}
 };
 // ----- TEXTO DE EXEMPLO DOS SERVIÇOS
 // Quatro parágrafos para testar o layout; substituir pelo conteúdo definitivo.
@@ -308,27 +309,212 @@ const condoririRoute = {
       <p>É recomendado bom preparo físico e cardiorrespiratório. Experiência em trekkings longos é desejável. A pessoa deve estar confortável com refúgios simples, noites frias, poucos banhos e acesso limitado à internet.</p>
       <p>O grupo passa alguns dias aclimatando em La Paz antes de iniciar o trekking. Seguro de viagem é obrigatório na ficha de referência.</p>
     </section>
+    <section class="route-page-section route-detail-section" id="route-panel-gallery">
+      <h3>Galeria de fotos</h3>
+      <div class="route-photo-gallery"></div>
+    </section>
   `
 };
+function replaceSectionParagraphs(section, value, markerSelector = 'h3') {
+  const paragraphs = String(value).split(/\n\s*\n/).map(text => text.trim()).filter(Boolean);
+  section.querySelectorAll(':scope > p').forEach(paragraph => paragraph.remove());
+  const marker = section.querySelector(markerSelector);
+  const fragment = document.createDocumentFragment();
+  paragraphs.forEach(text => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    fragment.append(paragraph);
+  });
+  marker?.after(fragment);
+}
+function textList(list, value) {
+  list.replaceChildren(...String(value).split(/\r?\n/).map(text => text.trim()).filter(Boolean).map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  }));
+}
+// Galeria do roteiro com navegação por setas, miniaturas e gesto de toque.
+function renderRouteGallery(gallery, photos, title) {
+  gallery.innerHTML = `
+    <div class="route-gallery-stage">
+      <figure><img alt="" decoding="async"><figcaption></figcaption></figure>
+      <button type="button" class="route-gallery-arrow route-gallery-prev" aria-label="Foto anterior">←</button>
+      <button type="button" class="route-gallery-arrow route-gallery-next" aria-label="Próxima foto">→</button>
+    </div>
+    <div class="route-gallery-footer"><span class="route-gallery-count" aria-live="polite"></span><div class="route-gallery-thumbs" aria-label="Selecionar foto"></div></div>`;
+  const stage = gallery.querySelector('.route-gallery-stage');
+  const image = stage.querySelector('img');
+  const caption = stage.querySelector('figcaption');
+  const thumbs = gallery.querySelector('.route-gallery-thumbs');
+  const count = gallery.querySelector('.route-gallery-count');
+  let index = 0;
+  const buttons = photos.map((photo, number) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'route-gallery-thumb';
+    button.setAttribute('aria-label', `Mostrar foto ${number + 1}`);
+    const thumbnail = document.createElement('img');
+    thumbnail.src = photo.file;
+    thumbnail.alt = '';
+    thumbnail.loading = 'lazy';
+    button.append(thumbnail);
+    button.addEventListener('click', () => show(number));
+    thumbs.append(button);
+    return button;
+  });
+  function show(number) {
+    if (!photos.length) return;
+    index = (number + photos.length) % photos.length;
+    const photo = photos[index];
+    image.src = photo.file;
+    image.alt = photo.caption || `Foto ${index + 1} do roteiro ${title}`;
+    caption.textContent = photo.caption || '';
+    caption.hidden = !photo.caption;
+    count.textContent = `${index + 1} / ${photos.length}`;
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    const active = buttons[index];
+    if (active.offsetLeft < thumbs.scrollLeft || active.offsetLeft + active.offsetWidth > thumbs.scrollLeft + thumbs.clientWidth) {
+      thumbs.scrollTo({ left: active.offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    }
+  }
+  gallery.querySelector('.route-gallery-prev').addEventListener('click', () => show(index - 1));
+  gallery.querySelector('.route-gallery-next').addEventListener('click', () => show(index + 1));
+  gallery.onkeydown = event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    show(index + (event.key === 'ArrowRight' ? 1 : -1));
+  };
+  let touchStart = null;
+  stage.ontouchstart = event => { touchStart = event.changedTouches[0].clientX; };
+  stage.ontouchend = event => {
+    if (touchStart === null) return;
+    const distance = event.changedTouches[0].clientX - touchStart;
+    if (Math.abs(distance) > 45) show(index + (distance < 0 ? 1 : -1));
+    touchStart = null;
+  };
+  stage.querySelectorAll('.route-gallery-arrow').forEach(button => { button.hidden = photos.length < 2; });
+  show(0);
+}
 function openRouteDetails(card) {
   const title = card.querySelector('.event-description h4').textContent.trim();
   const day = card.querySelector('.event-date strong').textContent.trim();
   const month = card.querySelector('.event-date > span').textContent.trim();
   const routeType = card.dataset.tourType === 'international' ? 'EXPEDIÇÃO INTERNACIONAL' : 'ROTEIRO NACIONAL';
-  // Todos os cards usam o mesmo conteúdo-base enquanto os roteiros próprios são definidos.
+  const departure = window.PYRENAICA_CONTENT?.departures?.find(item => String(item.id) === card.dataset.departureId);
+  // O conteúdo de referência só serve para a prévia sem dados do painel; roteiros novos começam vazios.
   const detail = condoririRoute;
   const cover = card.querySelector('.calendar-event-photo');
   document.querySelector('#route-category').textContent = routeType;
   document.querySelector('#route-dialog-title').textContent = title;
-  const monthNames = { MAI: 'maio', JUN: 'junho', JUL: 'julho', AGO: 'agosto', SET: 'setembro', DEZ: 'dezembro' };
+  const monthNames = { JAN: 'janeiro', FEV: 'fevereiro', MAR: 'março', ABR: 'abril', MAI: 'maio', JUN: 'junho', JUL: 'julho', AGO: 'agosto', SET: 'setembro', OUT: 'outubro', NOV: 'novembro', DEZ: 'dezembro' };
   const monthName = monthNames[month] || month.toLowerCase();
-  document.querySelector('#route-date').textContent = `${day} de ${monthName}`;
+  const year = departure?.year ? ` de ${departure.year}` : '';
+  document.querySelector('#route-date').textContent = `${day} de ${monthName}${year}`;
   const difficultyMeter = document.querySelector('#route-difficulty-meter');
-  difficultyMeter.hidden = false;
-  difficultyMeter.querySelectorAll('.route-difficulty-bars i').forEach((bar, index) => bar.classList.toggle('active', index < 8));
+  const storedDifficulty = String(departure?.difficulty ?? '').trim();
+  const difficultyValue = departure && /^(?:[0-9]|10)$/.test(storedDifficulty) ? Number(storedDifficulty) : null;
+  const difficultyText = departure ? (difficultyValue === null ? '' : `${difficultyValue}/10`) : 'Nível 8';
+  const difficultyDescription = difficultyMeter.querySelector('.route-difficulty-description');
+  const difficultyDescriptionText = departure ? (departure.difficulty_description || '') : 'Iniciação em alta montanha';
+  difficultyMeter.hidden = Boolean(departure) && !difficultyText && !difficultyDescriptionText;
+  difficultyMeter.querySelector('strong').textContent = difficultyText;
+  difficultyDescription.textContent = difficultyDescriptionText;
+  difficultyDescription.hidden = !difficultyDescriptionText;
+  const difficultyLevel = difficultyValue === null ? (departure ? 0 : 8) : Math.min(10, Math.max(0, difficultyValue));
+  difficultyMeter.querySelectorAll('.route-difficulty-bars i').forEach((bar, index) => bar.classList.toggle('active', index < difficultyLevel));
   document.querySelector('#route-details').innerHTML = detail.body;
-  document.querySelector('#route-intro').textContent = detail.intro;
-  const facts = [...detail.facts];
+  // Cada abertura cria novamente as seções, evitando estados da expedição anterior.
+  document.querySelector('#route-intro').textContent = departure ? (departure.summary || '') : detail.intro;
+  const aboutSection = document.querySelector('#route-panel-about');
+  if (departure) {
+    replaceSectionParagraphs(aboutSection, departure.about_text || '', '#route-facts');
+    aboutSection.hidden = !departure.about_text && !departure.info_text;
+  }
+  if (departure) {
+    const itinerary = document.querySelector('#route-panel-days .route-itinerary');
+    itinerary.replaceChildren(...String(departure.itinerary_text || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean).map((line, index) => {
+      const [dayLabel, titleLabel, ...descriptionParts] = line.split('|').map(part => part.trim());
+      const item = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = titleLabel ? `${dayLabel} · ${titleLabel}` : dayLabel || `Dia ${index + 1}`;
+      const description = document.createElement('p');
+      description.textContent = descriptionParts.join(' | ');
+      item.append(summary, description);
+      return item;
+    }));
+    const dayDisclosure = document.querySelector('#route-panel-days .route-section-disclosure');
+    dayDisclosure.hidden = !departure.itinerary_text;
+    document.querySelector('#route-panel-days').hidden = !departure.itinerary_text;
+    const dayDescription = dayDisclosure.querySelector('.route-disclosure-copy small');
+    if (dayDescription) dayDescription.textContent = departure.itinerary_text ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' : '';
+  }
+  const investmentColumns = document.querySelectorAll('#route-panel-investment .route-detail-columns section ul');
+  if (departure) {
+    if (investmentColumns[0]) textList(investmentColumns[0], departure.included_text || '');
+    if (investmentColumns[1]) textList(investmentColumns[1], departure.excluded_text || '');
+    investmentColumns.forEach(list => { list.closest('section').hidden = !list.children.length; });
+    document.querySelector('#route-panel-investment').hidden = !departure.price && !departure.included_text && !departure.excluded_text;
+  }
+  if (departure) {
+    const gearGrid = document.querySelector('#route-panel-gear .route-gear-grid');
+    gearGrid.replaceChildren();
+    if (departure.gear_text) {
+      const listSection = document.createElement('section');
+      const listHeading = document.createElement('h4');
+      listHeading.textContent = 'Lista de equipamentos';
+      const list = document.createElement('ul');
+      textList(list, departure.gear_text);
+      listSection.append(listHeading, list);
+      gearGrid.append(listSection);
+    }
+    document.querySelector('#route-panel-gear > p')?.remove();
+    document.querySelector('#route-panel-gear').hidden = !departure.gear_text;
+  }
+  if (departure) {
+    const faqList = document.querySelector('#route-panel-faq .route-itinerary');
+    faqList.replaceChildren(...String(departure.faq_text || '').split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
+      const [questionText, ...answerParts] = line.split('|').map(part => part.trim());
+      const item = document.createElement('details');
+      const question = document.createElement('summary');
+      question.textContent = questionText;
+      const answer = document.createElement('p');
+      answer.textContent = answerParts.join(' | ');
+      item.append(question, answer);
+      return item;
+    }));
+    document.querySelector('#route-panel-faq .route-section-disclosure').hidden = !departure.faq_text;
+    document.querySelector('#route-panel-faq').hidden = !departure.faq_text;
+  }
+  if (departure) {
+    const information = document.querySelector('#route-panel-info .route-info-list');
+    const items = String(departure.info_text || '').split(/\r?\n/).map(line => line.split('|').map(part => part.trim())).filter(parts => parts[0]);
+    information.replaceChildren(...items.map(([label, value]) => {
+      const row = document.createElement('div');
+      const term = document.createElement('dt');
+      const description = document.createElement('dd');
+      term.textContent = label;
+      description.textContent = value || '';
+      row.append(term, description);
+      return row;
+    }));
+    document.querySelector('#route-panel-info').hidden = !items.length;
+  }
+  if (departure) {
+    const difficultySection = document.querySelector('#route-panel-difficulty');
+    replaceSectionParagraphs(difficultySection, departure.preparation_text || '');
+    difficultySection.hidden = !departure.preparation_text && !departure.difficulty;
+  }
+  const investmentAmount = routeDialog.querySelector('.route-investment-copy strong');
+  if (investmentAmount) investmentAmount.textContent = departure ? (departure.price || '') : 'R$ 4.890';
+  const investmentCopy = routeDialog.querySelector('.route-investment-copy');
+  if (departure) {
+    const priceLabel = investmentCopy.querySelector('span');
+    const priceNote = investmentCopy.querySelector('p');
+    if (priceLabel) { priceLabel.textContent = departure.price ? 'Lorem ipsum dolor sit amet' : ''; priceLabel.hidden = !departure.price; }
+    if (priceNote) { priceNote.textContent = departure.price ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' : ''; priceNote.hidden = !departure.price; }
+  }
+  const facts = departure ? [] : detail.facts;
   const factsList = document.querySelector('#route-facts');
   factsList.replaceChildren(...facts.map(([label, value]) => {
     const item = document.createElement('div');
@@ -339,9 +525,44 @@ function openRouteDetails(card) {
     item.append(term, description);
     return item;
   }));
+  const nextDeparture = document.querySelector('#route-panel-departures .route-departure-card');
+  if (departure && nextDeparture) {
+    nextDeparture.querySelector('span').textContent = '';
+    nextDeparture.querySelector('strong').textContent = `${day} de ${monthName}${year}`;
+    nextDeparture.querySelector('p').textContent = '';
+  }
   const modalCover = document.querySelector('#route-cover-image');
   modalCover.src = cover.currentSrc || cover.src;
   modalCover.alt = cover.alt || `Paisagem do roteiro ${title}`;
+  let photos = [];
+  try { photos = JSON.parse(departure?.gallery_json || '[]'); } catch {}
+  if (!Array.isArray(photos)) photos = [];
+  photos = photos.filter(photo => photo && typeof photo.file === 'string' && photo.file.startsWith('assets/') && !photo.file.includes('..'));
+  // Enquanto não há galeria própria, aproveita os registros do blog com o mesmo nome.
+  if (!photos.length) {
+    const normalizeTitle = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+    const relatedPost = window.PYRENAICA_CONTENT?.blogPosts?.find(post => normalizeTitle(post.title) === normalizeTitle(title));
+    const relatedPhotos = Array.isArray(relatedPost?.gallery) ? relatedPost.gallery : [];
+    // Imagens de demonstração usadas até a equipe cadastrar a galeria própria.
+    const samples = ['assets/fotos/IMG_8358.jpg', 'assets/fotos/_MG_5642.jpg', 'assets/fotos/IMG_0991.jpg', 'assets/fotos/IMG_7789.JPG'];
+    photos = [{ file: departure?.image_path || modalCover.getAttribute('src'), caption: 'Foto 1' }, ...relatedPhotos, ...samples.map(file => ({ file }))]
+      .filter(photo => photo && typeof photo.file === 'string' && photo.file.startsWith('assets/') && !photo.file.includes('..'));
+    const seen = new Set();
+    photos = photos.filter(photo => {
+      const key = new URL(photo.file, document.baseURI).href;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }).slice(0, 4);
+  }
+  if (!photos.length && modalCover.src) photos = [{ file: modalCover.src, caption: title }];
+  const gallery = document.querySelector('#route-panel-gallery .route-photo-gallery');
+  renderRouteGallery(gallery, photos, title);
+  document.querySelector('#route-panel-gallery').hidden = !photos.length;
+  document.querySelectorAll('.route-section-nav a').forEach(link => {
+    const section = routeDialog.querySelector(link.getAttribute('href'));
+    link.hidden = !section || section.hidden;
+  });
   const contact = document.querySelector('#route-whatsapp');
   const url = new URL(contact.href);
   url.searchParams.set('text', `Olá! Gostaria de receber mais informações sobre ${title} (${day} de ${month}).`);
@@ -350,7 +571,60 @@ function openRouteDetails(card) {
   if (investmentContact) investmentContact.href = url.href;
   openDialog(routeDialog);
   routeDialog.scrollTop = 0;
+  updateRouteNavigation();
 }
+// Os atalhos rolam apenas o modal e mantêm a página e a URL no lugar.
+document.querySelector('.route-section-nav')?.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link) return;
+  const section = routeDialog.querySelector(link.getAttribute('href'));
+  if (!section) return;
+  event.preventDefault();
+  const disclosure = section.querySelector('.route-section-disclosure');
+  if (disclosure) disclosure.open = true;
+  const heading = section.querySelector('h3');
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  const toolbar = routeDialog.querySelector('.route-modal-toolbar');
+  const toolbarHeight = getComputedStyle(toolbar).position === 'sticky' ? toolbar.offsetHeight : 0;
+  routeDialog.scrollTo({ top: routeDialog.scrollTop + section.getBoundingClientRect().top - routeDialog.getBoundingClientRect().top - toolbarHeight - 16, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+});
+// Destaca a seção visível na barra fixa durante a leitura.
+let routeScrollFrame = 0;
+function updateRouteNavigation() {
+  routeScrollFrame = 0;
+  if (!routeDialog?.open) return;
+  const toolbar = routeDialog.querySelector('.route-modal-toolbar');
+  const close = routeDialog.querySelector('.dialog-close');
+  const sticky = getComputedStyle(toolbar).position === 'sticky';
+  const isStuck = sticky && toolbar.getBoundingClientRect().top <= routeDialog.getBoundingClientRect().top + routeDialog.clientTop + 1;
+  const closeContainer = isStuck ? toolbar : routeDialog;
+  if (close.parentElement !== closeContainer) {
+    const wasFocused = document.activeElement === close;
+    if (isStuck) toolbar.append(close);
+    else routeDialog.prepend(close);
+    if (wasFocused) close.focus({ preventScroll: true });
+  }
+  toolbar.classList.toggle('is-stuck', isStuck);
+  const links = [...toolbar.querySelectorAll('a:not([hidden])')];
+  const boundary = sticky ? toolbar.getBoundingClientRect().bottom + 24 : routeDialog.getBoundingClientRect().top + 24;
+  let current = null;
+  links.forEach(link => {
+    const section = routeDialog.querySelector(link.getAttribute('href'));
+    if (section && section.getBoundingClientRect().top <= boundary) current = link;
+  });
+  if (routeDialog.scrollTop > 0 && routeDialog.scrollHeight - routeDialog.scrollTop - routeDialog.clientHeight < 3) current = links.at(-1);
+  toolbar.querySelectorAll('a').forEach(link => {
+    if (link === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+routeDialog?.addEventListener('scroll', () => {
+  if (!routeScrollFrame) routeScrollFrame = requestAnimationFrame(updateRouteNavigation);
+}, { passive: true });
+window.addEventListener('resize', updateRouteNavigation);
 document.querySelectorAll('.calendar-event-clickable').forEach(card => {
   card.addEventListener('click', () => openRouteDetails(card));
   card.addEventListener('keydown', event => {
@@ -366,19 +640,30 @@ document.querySelector('[data-about-dialog]')?.addEventListener('click', event =
 });
 document.querySelectorAll('[data-experience]').forEach(button => button.addEventListener('click', () => {
   if (button.closest('#navigation')) closeMenu();
-  const content = experiences[button.dataset.experience];
+  const defaultContent = experiences[button.dataset.experience];
+  const cardNumber = {datas:1, namorados:2, 'na-sua-data':3, acompanhamento:4}[button.dataset.experience];
+  const managedContent = window.PYRENAICA_CONTENT?.sectionContent || {};
+  const contentPrefix = `experiencias.card${cardNumber}_modal_`;
+  const getManaged = (field, fallback) => managedContent[contentPrefix + field] || fallback;
+  const content = {
+    ...defaultContent,
+    title: getManaged('title', defaultContent.title),
+    description: getManaged('description', defaultContent.description),
+    paragraphs: experienceParagraphs.map((text, index) => getManaged(`paragraph${index + 1}`, text)),
+    photo: getManaged('photo', 'assets/fotos/DJI_0046.JPG')
+  };
   const title = button.dataset.experienceTitle || content.title;
   document.querySelector('#dialog-title').textContent = title;
   const story = document.querySelector('#dialog-description');
   const storyNodes = [];
-  experienceParagraphs.forEach((text, index) => {
+  content.paragraphs.forEach((text, index) => {
     const paragraph = document.createElement('p');
     paragraph.textContent = index === 0 ? `${content.description} ${text}` : text;
     storyNodes.push(paragraph);
     if (index === 1) {
       const figure = document.createElement('figure');
       const photo = document.createElement('img');
-      photo.src = 'assets/fotos/DJI_0046.JPG';
+      photo.src = content.photo;
       photo.alt = 'Vista de uma crista rochosa entre montanhas e nuvens';
       photo.width = 1200;
       photo.height = 675;
@@ -396,39 +681,6 @@ document.querySelectorAll('[data-experience]').forEach(button => button.addEvent
   openDialog(experienceDialog);
   experienceDialog.scrollTop = 0;
 }));
-// Galeria da seção 05: abre a fotografia selecionada e permite percorrer o acervo.
-const photoButtons = [...document.querySelectorAll('.photo-grid [data-photo]')];
-const photoDialog = document.querySelector('#photo-dialog');
-const expandedPhoto = document.querySelector('#expanded-photo');
-const photoCaption = document.querySelector('#photo-caption');
-const photoCount = document.querySelector('#photo-count');
-let activePhotoIndex = 0;
-
-function showPhoto(index) {
-  if (!photoButtons.length) return;
-  activePhotoIndex = (index + photoButtons.length) % photoButtons.length;
-  const button = photoButtons[activePhotoIndex];
-  const image = button.querySelector('img');
-  expandedPhoto.src = image.currentSrc || image.src;
-  expandedPhoto.alt = image.alt;
-  photoCaption.textContent = button.dataset.caption || 'Acervo Pyrenaica Expedições';
-  photoCount.textContent = `${String(activePhotoIndex + 1).padStart(2, '0')} / ${String(photoButtons.length).padStart(2, '0')}`;
-}
-
-document.addEventListener('click', event => {
-  const button = event.target.closest('.photo-grid [data-photo]');
-  if (!button) return;
-  activePhotoIndex = photoButtons.indexOf(button);
-  showPhoto(activePhotoIndex);
-  openDialog(photoDialog);
-});
-document.querySelector('#photo-previous')?.addEventListener('click', () => showPhoto(activePhotoIndex - 1));
-document.querySelector('#photo-next')?.addEventListener('click', () => showPhoto(activePhotoIndex + 1));
-document.addEventListener('keydown', event => {
-  if (!photoDialog?.open) return;
-  if (event.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
-  if (event.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
-});
 document.querySelectorAll('dialog').forEach(dialog => {
   dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
@@ -448,6 +700,18 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 const calendarMonths = [...document.querySelectorAll('[data-calendar-month]')];
 const calendarTourTypeButtons = [...document.querySelectorAll('[data-calendar-tour-filter]')];
 let activeTourType = 'all';
+let activeCalendarCategory = '';
+let activeCalendarCategoryLabel = '';
+const categoryNotice = document.createElement('div');
+categoryNotice.className = 'calendar-category-notice';
+categoryNotice.hidden = true;
+categoryNotice.setAttribute('aria-live', 'polite');
+const categoryNoticeText = document.createElement('span');
+const clearCategoryButton = document.createElement('button');
+clearCategoryButton.type = 'button';
+clearCategoryButton.textContent = 'Ver todas as saídas';
+categoryNotice.append(categoryNoticeText, clearCategoryButton);
+document.querySelector('.calendar-filters')?.after(categoryNotice);
 const calendarObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (!entry.isIntersecting) return;
@@ -460,19 +724,28 @@ const calendarObserver = 'IntersectionObserver' in window ? new IntersectionObse
 }, {threshold: .12}) : null;
 calendarMonths.forEach(month => calendarObserver?.observe(month));
 function updateCalendarFilters() {
+  let visibleTotal = 0;
   calendarMonths.forEach(month => {
     let visibleInMonth = 0;
     month.querySelectorAll('.calendar-event').forEach(event => {
       const matchesType = activeTourType === 'all' || event.dataset.tourType === activeTourType;
-      event.hidden = !matchesType;
-      if (matchesType) visibleInMonth += 1;
+      const matchesCategory = !activeCalendarCategory || event.dataset.menuCategory === activeCalendarCategory;
+      event.hidden = !(matchesType && matchesCategory);
+      if (matchesType && matchesCategory) visibleInMonth += 1;
     });
+    visibleTotal += visibleInMonth;
     month.hidden = visibleInMonth === 0;
   });
+  categoryNotice.hidden = !activeCalendarCategory;
+  categoryNoticeText.textContent = activeCalendarCategory
+    ? (visibleTotal ? `Exibindo ${activeCalendarCategoryLabel}` : `Ainda não há saídas cadastradas para ${activeCalendarCategoryLabel}.`)
+    : '';
   measureScrollGeometry();
 }
 function setTourTypeFilter(type) {
   activeTourType = type;
+  activeCalendarCategory = '';
+  activeCalendarCategoryLabel = '';
   calendarTourTypeButtons.forEach(button => {
     const selected = button.dataset.calendarTourFilter === type;
     button.classList.toggle('active', selected);
@@ -481,6 +754,17 @@ function setTourTypeFilter(type) {
 }
 calendarTourTypeButtons.forEach(button => button.addEventListener('click', () => {
   setTourTypeFilter(button.dataset.calendarTourFilter);
+  updateCalendarFilters();
+}));
+clearCategoryButton.addEventListener('click', () => {
+  setTourTypeFilter('all');
+  updateCalendarFilters();
+});
+navigation.querySelectorAll('[data-calendar-category]').forEach(link => link.addEventListener('click', () => {
+  setTourTypeFilter('all');
+  activeCalendarCategory = link.dataset.calendarCategory;
+  activeCalendarCategoryLabel = link.textContent.trim();
+  document.querySelector('.calendar-disclosure').open = true;
   updateCalendarFilters();
 }));
 navigation.querySelectorAll('[data-tour-filter]').forEach(link => link.addEventListener('click', () => {
@@ -494,23 +778,9 @@ updateCalendarFilters();
 // Recalculate reading progress after the calendar changes the page height.
 document.querySelector('.calendar-disclosure')?.addEventListener('toggle', measureScrollGeometry);
 
-// Duplicate visual sets keep touch scrolling and both arrows continuous.
+// Carrossel do blog com início e fim definidos.
 const memoryTrack = document.querySelector('#memory-track');
-if (memoryTrack) {
-  const originals = [...memoryTrack.children];
-  const count = originals.length;
-  function copySet() {
-    const fragment = document.createDocumentFragment();
-    originals.forEach(item => {
-      const clone = item.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelector('button').tabIndex = -1;
-      fragment.append(clone);
-    });
-    return fragment;
-  }
-  memoryTrack.prepend(copySet());
-  memoryTrack.append(copySet());
+if (memoryTrack && memoryTrack.children.length) {
   // Clarão suave na saída: volta ao tom original e cancela se o mouse retornar.
   memoryTrack.querySelectorAll('.memory-card').forEach(card => {
     card.addEventListener('pointerenter', () => card.classList.remove('is-leaving'));
@@ -523,65 +793,57 @@ if (memoryTrack) {
     });
   });
 
-  let step = 0;
-  let settling;
-  let repositionFrame;
-  function jumpTo(left) {
-    cancelAnimationFrame(repositionFrame);
-    memoryTrack.classList.add('is-repositioning');
-    memoryTrack.scrollTo({left, behavior:'instant'});
-    repositionFrame = requestAnimationFrame(() => memoryTrack.classList.remove('is-repositioning'));
-  }
-  function measureMemory() {
-    const previousIndex = step ? Math.round(memoryTrack.scrollLeft / step) % count : 0;
-    step = originals[0].getBoundingClientRect().width + parseFloat(getComputedStyle(memoryTrack).gap);
-    jumpTo((count + previousIndex) * step);
-  }
-  function normalizeMemory() {
-    const span = count * step;
-    const left = memoryTrack.scrollLeft;
-    if (left < span - 1) jumpTo(left + span);
-    else if (left >= 2 * span - 1) jumpTo(span + Math.max(0, left - 2 * span));
+  const controls = [...document.querySelectorAll('[data-memory-direction]')];
+  function updateMemoryControls() {
+    const end = Math.max(0, memoryTrack.scrollWidth - memoryTrack.clientWidth);
+    controls.forEach(button => {
+      button.disabled = Number(button.dataset.memoryDirection) < 0
+        ? memoryTrack.scrollLeft <= 2
+        : memoryTrack.scrollLeft >= end - 2;
+    });
   }
   function moveMemory(direction) {
-    normalizeMemory();
+    const step = memoryTrack.children[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(memoryTrack).gap) || 0);
     memoryTrack.scrollBy({left:direction * step, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
   }
-  document.querySelectorAll('[data-memory-direction]').forEach(button => {
-    button.disabled = false;
+  controls.forEach(button => {
     button.addEventListener('click', () => moveMemory(Number(button.dataset.memoryDirection)));
   });
-  memoryTrack.addEventListener('scroll', () => {
-    clearTimeout(settling);
-    settling = setTimeout(normalizeMemory, 180);
-  }, {passive:true});
+  memoryTrack.addEventListener('scroll', updateMemoryControls, {passive:true});
   memoryTrack.addEventListener('keydown', event => {
     if (event.target !== memoryTrack || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     moveMemory(event.key === 'ArrowRight' ? 1 : -1);
   });
-  window.addEventListener('resize', measureMemory);
-  measureMemory();
+  window.addEventListener('resize', updateMemoryControls);
+  memoryTrack.scrollTo({left:0, behavior:'instant'});
+  updateMemoryControls();
 }
 
-// ----- MODAL DAS EXPEDIÇÕES (dados em expedicoes.js)
+// ----- BLOG — leitura das publicações e links diretos
 const memoryDialog = document.querySelector('#memory-dialog');
-document.addEventListener('click', event => {
-  const button = event.target.closest('[data-memory]');
-  if (!button) return;
-  const entry = archiveEntries[Number(button.dataset.memory)];
+let closingBlogFromNavigation = false;
+function openBlogEntry(index, updateUrl = true) {
+  const entry = archiveEntries[index];
   if (!entry) return;
   document.querySelector('#memory-dialog-title').textContent = entry.name;
-  document.querySelector('#memory-date').textContent = entry.date;
+  document.querySelector('#memory-date').textContent = entry.date || '';
   const cover = document.querySelector('#memory-cover');
   const coverPhoto = entry.photos[0];
-  cover.src = coverPhoto.file;
-  cover.alt = coverPhoto.caption;
+  const coverPath = entry.cover || coverPhoto?.file || '';
+  cover.hidden = !coverPath;
+  if (coverPath) cover.src = coverPath;
+  else cover.removeAttribute('src');
+  cover.alt = coverPhoto?.caption || entry.name;
+  const excerpt = document.querySelector('#memory-excerpt');
+  excerpt.textContent = entry.excerpt || '';
+  excerpt.hidden = !entry.excerpt;
   const story = document.querySelector('#memory-story');
   story.replaceChildren(...entry.story.map(text => {
     const paragraph = document.createElement('p'); paragraph.textContent = text; return paragraph;
   }));
   const gallery = document.querySelector('#memory-gallery');
+  document.querySelector('#memory-gallery-heading').hidden = !entry.photos.length;
   gallery.replaceChildren(...entry.photos.map(({file, caption}) => {
     const figure = document.createElement('figure');
     const photo = document.createElement('img');
@@ -596,10 +858,36 @@ document.addEventListener('click', event => {
     video.src = entry.video;
     video.poster = cover.src;
   }
-  openDialog(memoryDialog);
+  if (!memoryDialog.open) openDialog(memoryDialog);
   memoryDialog.scrollTop = 0;
+  if (updateUrl && entry.id) {
+    history.pushState({pyrenaicaBlog:true}, '', `#publicacao-${entry.id}`);
+  }
+}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-memory]');
+  if (button) openBlogEntry(Number(button.dataset.memory));
 });
+function syncBlogLocation() {
+  const match = location.hash.match(/^#publicacao-(\d+)$/);
+  const index = match ? archiveEntries.findIndex(entry => String(entry.id) === match[1]) : -1;
+  if (index >= 0) {
+    if (!memoryDialog.open) document.querySelector('#blog')?.scrollIntoView({behavior:'instant'});
+    openBlogEntry(index, false);
+  } else if (memoryDialog.open) {
+    closingBlogFromNavigation = true;
+    memoryDialog.close();
+  }
+}
+window.addEventListener('hashchange', syncBlogLocation);
+syncBlogLocation();
 memoryDialog.addEventListener('close', () => {
   const video = document.querySelector('#memory-video');
   video.pause(); video.removeAttribute('src'); video.load();
+  if (closingBlogFromNavigation) {
+    closingBlogFromNavigation = false;
+  } else if (/^#publicacao-\d+$/.test(location.hash)) {
+    if (history.state?.pyrenaicaBlog) history.back();
+    else history.replaceState(null, '', '#blog');
+  }
 });

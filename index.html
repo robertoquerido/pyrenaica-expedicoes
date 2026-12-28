@@ -4,9 +4,11 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pyrenaica Expedições — Contemplar, vivenciar e respeitar</title>
   <meta name="description" content="Conheça a Pyrenaica Expedições: trekkings contemplativos, roteiros exclusivos e expedições fotográficas. Um novo olhar para as montanhas.">
-  <meta name="theme-color" content="#0F1E17"><link rel="stylesheet" href="css/styles.css?v=20261108-scroll-performance2">
-  <script src="js/expedicoes.js" defer></script>
-  <script src="js/script.js?v=20261108-scroll-performance" defer></script>
+  <meta name="theme-color" content="#0F1E17"><link rel="stylesheet" href="css/styles.css?v=20261203-unified-modals">
+  <script src="js/site-content.js" defer></script>
+  <script src="js/admin-content.js?v=20261202-instagram-fotos" defer></script>
+  <script src="js/expedicoes.js?v=20261202-blog-datas" defer></script>
+  <script src="js/script.js?v=20261203-mobile-route-nav" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -18,128 +20,124 @@
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="submenu-departures"><span>Próximas saídas</span><span class="nav-chevron" aria-hidden="true"></span></button>
         <div class="nav-submenu" id="submenu-departures" aria-label="Tipos de próximas saídas">
-          <a href="#agenda" data-tour-filter="national">Roteiros Nacionais</a>
+          <a href="#agenda" data-calendar-category="sunrise-breakfast">Nascer do sol - Café da manhã na montanha</a>
+          <a href="#agenda" data-calendar-category="sunset-cheese-wine">Pôr do sol - Queijos e vinhos na montanha</a>
+          <a href="#agenda" data-calendar-category="sunset-risotto">Pôr do sol - Risoto na montanha</a>
           <a href="#agenda" data-tour-filter="international">Expedições Internacionais</a>
         </div>
       </div>
-      <div class="nav-dropdown">
-        <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="submenu-exclusive"><span>Roteiros exclusivos</span><span class="nav-chevron" aria-hidden="true"></span></button>
-        <div class="nav-submenu" id="submenu-exclusive" aria-label="Opções de roteiros exclusivos">
-          <button class="nav-submenu-action" type="button" data-experience="exclusivo" data-experience-title="Seu grupo">Seu grupo</button>
-          <button class="nav-submenu-action" type="button" data-experience="exclusivo" data-experience-title="Roteiros para casal">Roteiros para casal</button>
-          <button class="nav-submenu-action" type="button" data-experience="exclusivo" data-experience-title="Roteiros na sua data">Roteiros na sua data</button>
-          <button class="nav-submenu-action" type="button" data-experience="foto" data-experience-title="Acompanhamento fotográfico">Acompanhamento Fotográfico</button>
-        </div>
-      </div>
-      <a class="nav-direct" href="#experiencias">Experiências</a>
-      <a class="nav-direct" href="#expedicoes-realizadas">Expedições já realizadas</a>
+      <a class="nav-direct" href="#experiencias">Roteiros exclusivos</a>
+      <a class="nav-direct" href="#blog">Blog</a>
       <a class="nav-direct" href="#essencia">Quem somos</a>
       <a class="nav-contact" href="https://wa.me/5541988116253" target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
     </nav>
   </header>
   <main id="conteudo">
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <div class="hero-image parallax" data-speed="0.22"><video class="hero-video" id="hero-video" muted loop playsinline preload="none" poster="assets/fotos/DJI_0046.JPG" data-src="assets/videos%20header/PICO%20DO%20STO%20AGOSTINHO.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="hero-shade"></div>
-      <div class="hero-content"><p class="eyebrow light"><span></span> OUTRO RITMO. UM NOVO OLHAR.</p><h1 id="hero-title">O caminho também<br>é o <em>destino.</em></h1><p class="hero-description">Trekkings contemplativos e expedições fotográficas.<br>Para viver a montanha, em cada passo.</p><a class="button ochre" href="#experiencias">Encontre sua próxima experiência <span>↗</span></a></div>
+    <section class="hero" id="inicio" data-managed-section="inicio" aria-labelledby="hero-title">
+      <div class="hero-image parallax" data-speed="0.22"><video class="hero-video" id="hero-video" data-content-key="inicio.photo" data-content-type="image" muted loop playsinline preload="none" poster="assets/fotos/DJI_0046.JPG" data-src="assets/videos%20header/PICO%20DO%20STO%20AGOSTINHO.mp4" aria-hidden="true" tabindex="-1"></video></div><div class="hero-shade"></div>
+      <div class="hero-content"><p class="eyebrow light"><span aria-hidden="true"></span><span data-content-key="inicio.eyebrow">OUTRO RITMO. UM NOVO OLHAR.</span></p><h1 id="hero-title" data-content-key="inicio.title">O caminho também<br>é o <em>destino.</em></h1><p class="hero-description" data-content-key="inicio.description">Trekkings contemplativos e expedições fotográficas.<br>Para viver a montanha, em cada passo.</p><a class="button ochre" href="#experiencias"><span data-content-key="inicio.button">Encontre sua próxima experiência</span> <span aria-hidden="true">↗</span></a></div>
       <div class="hero-bottom"><a href="#essencia"><span class="scroll-line"></span> EXPLORE COM CALMA</a><span>CONTEMPLAR · VIVENCIAR · RESPEITAR</span><button class="video-toggle" type="button" aria-controls="hero-video" hidden>Reproduzir vídeo</button></div>
     </section>
-    <section class="intro section" id="essencia">
-      <div class="intro-heading reveal"><p class="eyebrow">01 — QUEM SOMOS</p><h2>Há lugares que mudam a nossa forma de <em>olhar.</em></h2></div>
+    <section class="intro section" id="essencia" data-managed-section="quem-somos">
+      <div class="intro-heading reveal"><p class="eyebrow" data-content-key="quem-somos.eyebrow">01 — QUEM SOMOS</p><h2 data-content-key="quem-somos.title">Há lugares que mudam a nossa forma de <em>olhar.</em></h2></div>
       <div class="intro-copy">
-        <p class="reveal">Você conhece aquela "Cabrinha " que sobe paredões de pedra com uma facilidade que dá inveja a qualquer montanhista? É dela que vem o nosso nome e inspiração! A cabra-montês (Capra Pyrenaica) é nossa mascote. O jeito como ela se move entre as rochas, com equilíbrio e firmeza a cada passo, inspirou a identidade da Pyrenaica Expedições.</p>
+        <p class="reveal" data-content-key="quem-somos.paragraph1">Você conhece aquela "Cabrinha " que sobe paredões de pedra com uma facilidade que dá inveja a qualquer montanhista? É dela que vem o nosso nome e inspiração! A cabra-montês (Capra Pyrenaica) é nossa mascote. O jeito como ela se move entre as rochas, com equilíbrio e firmeza a cada passo, inspirou a identidade da Pyrenaica Expedições.</p>
         
-        <p class="reveal">Tem muito do nosso jeito de caminhar aí também, com atenção ao terreno, respeito ao próprio ritmo e tempo para apreciar a paisagem.</p>
+        <p class="reveal" data-content-key="quem-somos.paragraph2">Tem muito do nosso jeito de caminhar aí também, com atenção ao terreno, respeito ao próprio ritmo e tempo para apreciar a paisagem.</p>
         <!-- <p class="reveal">A montanha convida a desacelerar. Longe do ritmo da cidade, o tempo ganha outras medidas: a luz que atravessa o vale, a pausa para recuperar o fôlego, o som do vento entre as pedras. Caminhar é uma oportunidade de prestar atenção ao que costuma passar despercebido e de descobrir, aos poucos, uma maneira mais presente de estar no mundo.</p>
         <p class="reveal">A Pyrenaica nasce do encontro entre o montanhismo e a fotografia, da vontade de percorrer caminhos e compartilhar o que eles revelam. O olhar de quem guia e fotografa inspira a nossa forma de viver cada expedição. Há beleza na paisagem ampla, mas também no pequeno detalhe, na conversa durante uma pausa e nas histórias que surgem quando pessoas se encontram na trilha.</p>
         <p class="reveal">Nos trekkings contemplativos, nos roteiros exclusivos e nas expedições fotográficas, queremos abrir espaço para essa descoberta. Cada caminho tem seu ritmo, suas particularidades e seus motivos para ficar na memória. Nossa proposta é convidar você a viver o percurso por inteiro: observar a mudança da paisagem, conhecer outros pontos de vista e encontrar significado também nos passos que levam até o destino.</p>
         <p class="reveal">Contemplar, vivenciar e respeitar são os princípios que orientam esse convite. Estar na natureza pede atenção ao lugar, às pessoas que caminham conosco e às marcas que deixamos pelo caminho. Acreditamos em experiências que aproximam e despertam cuidado, para que a lembrança de uma expedição continue presente depois da volta — em uma fotografia, em uma história ou na vontade de olhar o cotidiano de outro jeito.</p> -->
-        <a class="text-link reveal" href="#about-dialog" data-about-dialog aria-haspopup="dialog">Conhecer mais a Pyrenaica <span>↗</span></a>
+        <a class="text-link reveal" href="#about-dialog" data-about-dialog aria-haspopup="dialog"><span data-content-key="quem-somos.button">Conhecer mais a Pyrenaica</span> <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-    <section class="agenda section expedition-calendar" id="agenda" aria-labelledby="agenda-title">
-      <div class="section-heading reveal"><div><p class="eyebrow">02 — CALENDÁRIO DE EXPEDIÇÕES</p><h2 id="agenda-title">Novos caminhos.<br><span class="agenda-title-highlight">Novas <em>histórias.</em></span></h2></div><p>Encontre o roteiro que desperta sua vontade de partir.<br>Converse com a gente para planejar a experiência.</p></div>
+    <section class="agenda section expedition-calendar" id="agenda" data-managed-section="agenda" aria-labelledby="agenda-title">
+      <div class="section-heading reveal"><div><p class="eyebrow" data-content-key="agenda.eyebrow">02 — CALENDÁRIO DE EXPEDIÇÕES</p><h2 id="agenda-title" data-content-key="agenda.title">Novos caminhos.<br><span class="agenda-title-highlight">Novas <em>histórias.</em></span></h2></div><p data-content-key="agenda.description">Encontre o roteiro que desperta sua vontade de partir.<br>Converse com a gente para planejar a experiência.</p></div>
       <details class="calendar-disclosure"><summary><span class="calendar-summary-copy"><strong>Ver calendário de expedições</strong></span><span class="calendar-summary-action" aria-hidden="true"><span class="calendar-open-label">Explorar datas</span><span class="calendar-close-label">Recolher agenda</span><span class="calendar-toggle-icon">+</span></span></summary><div class="calendar-disclosure-content">
       <div class="filters calendar-filters" role="group" aria-label="Filtrar saídas por tipo"><button class="active" data-calendar-tour-filter="all" aria-pressed="true">Todas</button><button data-calendar-tour-filter="national" aria-pressed="false">Nacionais</button><button data-calendar-tour-filter="international" aria-pressed="false">Internacionais</button></div><div class="calendar-months"><section class="calendar-month" data-calendar-month="0" aria-labelledby="month-0"><div class="month-heading"><span class="month-index">01</span><h3 id="month-0">Maio</h3><span class="month-total">02 roteiros</span></div><ul class="calendar-events"><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/DJI_0046.JPG" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="event-date"><strong>11 e 12</strong><span>MAI</span></div><div class="event-description"><h4>Pico Paraná</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/DJI_0046.JPG" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:54% 44%"><div class="event-date"><strong>25 e 26</strong><span>MAI</span></div><div class="event-description"><h4>Pico Paraná</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li></ul></section><section class="calendar-month" data-calendar-month="1" aria-labelledby="month-1"><div class="month-heading"><span class="month-index">02</span><h3 id="month-1">Junho</h3><span class="month-total">03 roteiros</span></div><ul class="calendar-events"><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/DJI_0046.JPG" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:46% 56%"><div class="event-date"><strong>08 e 09</strong><span>JUN</span></div><div class="event-description"><h4>Pico Paraná</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/DJI_0046.JPG" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:52% 60%"><div class="event-date"><strong>15 e 16</strong><span>JUN</span></div><div class="event-description"><h4>Pico Paraná</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/_MG_5642.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="event-date"><strong>22 e 23</strong><span>JUN</span></div><div class="event-description"><h4>Camapuã e Tucum</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li></ul></section><section class="calendar-month" data-calendar-month="2" aria-labelledby="month-2"><div class="month-heading"><span class="month-index">03</span><h3 id="month-2">Julho</h3><span class="month-total">01 roteiro</span></div><ul class="calendar-events"><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="international"><img class="calendar-event-photo" src="assets/fotos/IMG_0991.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="event-date"><strong>05 a 15</strong><span>JUL</span></div><div class="event-description"><h4>Trekking do Condoriri</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li></ul></section><section class="calendar-month" data-calendar-month="3" aria-labelledby="month-3"><div class="month-heading"><span class="month-index">04</span><h3 id="month-3">Agosto</h3><span class="month-total">02 roteiros</span></div><ul class="calendar-events"><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/DJI_0046.JPG" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:48% 40%"><div class="event-date"><strong>03 e 04</strong><span>AGO</span></div><div class="event-description"><h4>Pico Paraná</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="international"><img class="calendar-event-photo" src="assets/fotos/IMG_0991.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:54% 44%"><div class="event-date"><strong>20 a 31</strong><span>AGO</span></div><div class="event-description"><h4>Trekking do Condoriri</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li></ul></section><section class="calendar-month" data-calendar-month="4" aria-labelledby="month-4"><div class="month-heading"><span class="month-index">05</span><h3 id="month-4">Setembro</h3><span class="month-total">02 roteiros</span></div><ul class="calendar-events"><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/IMG_8358.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true"><div class="event-date"><strong>13 e 14</strong><span>SET</span></div><div class="event-description"><h4>Pico dos Marins</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li><li class="calendar-event has-photo calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="national"><img class="calendar-event-photo" src="assets/fotos/_MG_5642.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:54% 44%"><div class="event-date"><strong>20 e 21</strong><span>SET</span></div><div class="event-description"><h4>Morro do Couto e Pedra Altar</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li></ul></section><section class="calendar-month" data-calendar-month="5" aria-labelledby="month-5"><div class="month-heading"><span class="month-index">06</span><h3 id="month-5">Dezembro</h3><span class="month-total">01 roteiro</span></div><ul class="calendar-events"><li class="calendar-event has-photo calendar-featured calendar-event-clickable" role="button" tabindex="0" aria-haspopup="dialog" data-tour-type="international"><img class="calendar-event-photo" src="assets/fotos/DJI_0046.JPG" alt="" loading="lazy" decoding="async" aria-hidden="true" style="object-position:50% 50%"><div class="event-date"><strong>12 a 21</strong><span>DEZ</span></div><div class="event-description"><span class="expedition-tag">ROTEIRO DESTAQUE</span><h4>Monte Roraima</h4><p>Nova data a confirmar</p></div><span class="event-contact">Conheça o roteiro <span aria-hidden="true">↗</span></span></li></ul></section></div><p class="calendar-footnote">Selecione um roteiro para conhecer os detalhes da experiência.</p></div></details></section>
-    <section class="experiences section" id="experiencias">
-      <div class="section-heading reveal"><div><p class="eyebrow">03 — ENCONTRE SEU CAMINHO</p><h2>O que move <em>você?</em></h2></div><p>Diferentes formas de estar na natureza.<br>A mesma vontade de ir além do cotidiano.</p></div>
+    <section class="experiences section" id="experiencias" data-managed-section="experiencias">
+      <div class="section-heading reveal"><div><p class="eyebrow" data-content-key="experiencias.eyebrow">03 — ROTEIROS EXCLUSIVOS</p><h2 data-content-key="experiencias.title">O que move <em>você?</em></h2></div><p data-content-key="experiencias.description">Diferentes formas de estar na natureza.<br>A mesma vontade de ir além do cotidiano.</p></div>
       <div class="experience-grid">
-        <article class="experience-card reveal" data-category="trekking"><img src="assets/fotos/IMG_0991.jpg" alt="Grupo de caminhantes seguindo uma trilha em direção a uma montanha nevada" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker">PASSO A PASSO</span><h3>Trekkings<br>contemplativos</h3><p>Tempo para caminhar. Espaço para sentir.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="trekking" aria-label="Conhecer trekkings contemplativos"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
-        <article class="experience-card reveal" data-category="exclusivo"><img src="assets/fotos/IMG_0983.jpg" alt="Montanha nevada vista além de dois caminhantes com mochilas" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker">NOVOS HORIZONTES</span><h3>Roteiros<br>exclusivos</h3><p>Outras paisagens. Novas histórias.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="exclusivo" aria-label="Conhecer roteiros exclusivos"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
-        <article class="experience-card reveal" data-category="foto"><img src="assets/fotos/_MG_5642.jpg" alt="Cume rochoso entre montanhas verdes e neblina" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker">ATRAVÉS DO OLHAR</span><h3>Expedições<br>fotográficas</h3><p>A natureza inspira um novo olhar.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="foto" aria-label="Conhecer expedições fotográficas"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
+        <article class="experience-card reveal"><img data-content-key="experiencias.card1_photo" data-content-type="image" src="assets/fotos/IMG_0991.jpg" alt="Grupo de caminhantes entre montanhas" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker" data-content-key="experiencias.card1_kicker">CELEBRAÇÕES</span><h3 data-content-key="experiencias.card1_title">Datas<br>comemorativas</h3><p data-content-key="experiencias.card1_text">Celebre datas especiais em meio à natureza.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="datas" aria-label="Conhecer datas comemorativas"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
+        <article class="experience-card reveal"><img data-content-key="experiencias.card2_photo" data-content-type="image" src="assets/fotos/IMG_0983.jpg" alt="Dois caminhantes diante de uma montanha nevada" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker" data-content-key="experiencias.card2_kicker">A DOIS</span><h3 data-content-key="experiencias.card2_title">Dia dos<br>Namorados</h3><p data-content-key="experiencias.card2_text">Uma experiência na montanha para viver a dois.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="namorados" aria-label="Conhecer a experiência de Dia dos Namorados"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
+        <article class="experience-card reveal"><img data-content-key="experiencias.card3_photo" data-content-type="image" src="assets/fotos/_MG_5642.jpg" alt="Cume rochoso entre montanhas verdes e neblina" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker" data-content-key="experiencias.card3_kicker">SUA DATA</span><h3 data-content-key="experiencias.card3_title">Roteiros na<br>sua data</h3><p data-content-key="experiencias.card3_text">Planeje seu caminho em uma data especial.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="na-sua-data" aria-label="Conhecer roteiros na sua data"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
+        <article class="experience-card reveal"><img data-content-key="experiencias.card4_photo" data-content-type="image" src="assets/fotos/DJI_0046.JPG" alt="Paisagem de montanhas vista do alto" loading="lazy" width="900" height="1200"><div class="card-content"><span class="card-kicker" data-content-key="experiencias.card4_kicker">ATRAVÉS DO OLHAR</span><h3 data-content-key="experiencias.card4_title">Acompanhamento<br>fotográfico</h3><p data-content-key="experiencias.card4_text">Um olhar fotográfico durante a experiência.</p><span class="experience-action">Conheça a experiência</span></div><button class="experience-open" data-experience="acompanhamento" aria-label="Conhecer acompanhamento fotográfico"><span class="experience-arrow" aria-hidden="true">↗</span></button></article>
       </div><p class="photo-note">Fotografias do acervo Pyrenaica.</p>
     </section>
-    <section class="values-section" aria-labelledby="values-title">
-      <div class="values-image" aria-hidden="true"></div>
+    <section class="values-section" data-managed-section="filosofia" aria-labelledby="values-title">
+      <div class="values-image" data-content-key="filosofia.photo" data-content-type="image" aria-hidden="true"></div>
       <div class="values-shade" aria-hidden="true"></div>
       <div class="values-content">
-        <h2 class="eyebrow light reveal" id="values-title">NOSSA FORMA DE CAMINHAR</h2>
+        <h2 class="eyebrow light reveal" id="values-title" data-content-key="filosofia.eyebrow">NOSSA FORMA DE CAMINHAR</h2>
         <div class="principles">
-          <div class="reveal"><h3>Contemplar</h3><p>Dar tempo ao olhar. Encontrar beleza também nos detalhes do percurso.</p></div>
-          <div class="reveal"><h3>Vivenciar</h3><p>Estar por inteiro. Trocar histórias e levar consigo mais que fotografias.</p></div>
-          <div class="reveal"><h3>Respeitar</h3><p>Caminhar com consciência. Cuidar dos lugares que nos recebem.</p></div>
+          <div class="reveal"><h3 data-content-key="filosofia.contemplar_title">Contemplar</h3><p data-content-key="filosofia.contemplar_text">Dar tempo ao olhar. Encontrar beleza também nos detalhes do percurso.</p></div>
+          <div class="reveal"><h3 data-content-key="filosofia.vivenciar_title">Vivenciar</h3><p data-content-key="filosofia.vivenciar_text">Estar por inteiro. Trocar histórias e levar consigo mais que fotografias.</p></div>
+          <div class="reveal"><h3 data-content-key="filosofia.respeitar_title">Respeitar</h3><p data-content-key="filosofia.respeitar_text">Caminhar com consciência. Cuidar dos lugares que nos recebem.</p></div>
         </div>
       </div>
     </section>
-    <section class="memories section" id="expedicoes-realizadas" aria-labelledby="memories-title">
-      <div class="section-heading reveal"><div><p class="eyebrow">04 — EXPEDIÇÕES JÁ REALIZADAS</p><h2 id="memories-title">Caminhos que já <em>vivemos.</em></h2></div><p>Encontros, paisagens e memórias do caminho.<br>Um pouco do que levamos de cada expedição.</p></div>
-      <div class="memories-carousel" role="region" aria-roledescription="carrossel" aria-label="Fotografias das expedições">
-        <ul class="memory-track" id="memory-track" tabindex="0" aria-label="Fotos das expedições; use as setas para navegar">
-          <li><button class="memory-card" data-memory="0" aria-label="Ver registros da expedição: Pico Paraná"><img src="assets/expedicoes/01/capa.jpg" alt="Caminhantes em uma trilha diante de um pico nevado" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker">ONDE O CÉU COMEÇA</span><span class="memory-title">Pico Paraná</span><span class="memory-description"><span>11 e 12 de maio</span><span class="memory-year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button class="memory-card" data-memory="1" aria-label="Ver registros da expedição: Camapuã e Tucum"><img src="assets/expedicoes/02/capa.jpg" alt="Vista aérea de uma crista rochosa cercada de nuvens" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker">DOIS CUMES, MIL MEMÓRIAS</span><span class="memory-title">Camapuã e Tucum</span><span class="memory-description"><span>22 e 23 de junho</span><span class="memory-year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button class="memory-card" data-memory="2" aria-label="Ver registros da expedição: Trekking do Condoriri"><img src="assets/expedicoes/03/capa.jpg" alt="Caminhante observando as montanhas no horizonte" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker">ENTRE GIGANTES E SILÊNCIOS</span><span class="memory-title">Trekking do Condoriri</span><span class="memory-description"><span>05 a 15 de julho</span><span class="memory-year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button class="memory-card" data-memory="3" aria-label="Ver registros da expedição: Pico dos Marins"><img src="assets/expedicoes/04/capa.jpg" alt="Montanha rochosa com vegetação entre nuvens" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker">ACIMA DO COTIDIANO</span><span class="memory-title">Pico dos Marins</span><span class="memory-description"><span>13 e 14 de setembro</span><span class="memory-year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button class="memory-card" data-memory="4" aria-label="Ver registros da expedição: Morro do Couto e Pedra Altar"><img src="assets/expedicoes/05/capa.jpg" alt="Mochileiros diante de uma montanha nevada" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker">CAMINHOS QUE FICAM</span><span class="memory-title">Morro do Couto e Pedra Altar</span><span class="memory-description"><span>20 e 21 de setembro</span><span class="memory-year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
-          <li><button class="memory-card" data-memory="5" aria-label="Ver registros da expedição: Monte Roraima"><img src="assets/expedicoes/06/capa.jpg" alt="Caminhante de vermelho em uma encosta diante de montanhas nevadas" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker">ALÉM DO HORIZONTE</span><span class="memory-title">Monte Roraima</span><span class="memory-description"><span>12 a 21 de dezembro</span><span class="memory-year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
+    <section class="memories section" id="blog" data-managed-section="expedicoes-realizadas" aria-labelledby="memories-title">
+      <span id="expedicoes-realizadas" class="legacy-blog-anchor" aria-hidden="true"></span>
+      <div class="section-heading reveal"><div><p class="eyebrow" data-content-key="expedicoes-realizadas.eyebrow">04 — BLOG</p><h2 id="memories-title" data-content-key="expedicoes-realizadas.title">Além da <em>trilha.</em></h2></div><p data-content-key="expedicoes-realizadas.description">Relatos, fotografias e histórias do caminho.<br>Explore as publicações da Pyrenaica.</p></div>
+      <div class="memories-carousel" role="region" aria-roledescription="carrossel" aria-label="Publicações do blog">
+        <ul class="memory-track" id="memory-track" tabindex="0" aria-label="Publicações do blog; use as setas para navegar">
+          <li><button class="memory-card" data-memory="0" aria-label="Ver registros da expedição: Pico Paraná"><img data-content-key="expedicoes-realizadas.card1_photo" data-content-type="image" src="assets/expedicoes/01/capa.jpg" alt="Caminhantes em uma trilha diante de um pico nevado" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker" data-content-key="expedicoes-realizadas.card1_kicker">ONDE O CÉU COMEÇA</span><span class="memory-title" data-content-key="expedicoes-realizadas.card1_title">Pico Paraná</span><span class="memory-description"><span data-content-key="expedicoes-realizadas.card1_date">11 e 12 de maio</span><span class="memory-year" data-content-key="expedicoes-realizadas.card1_year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
+          <li><button class="memory-card" data-memory="1" aria-label="Ver registros da expedição: Camapuã e Tucum"><img data-content-key="expedicoes-realizadas.card2_photo" data-content-type="image" src="assets/expedicoes/02/capa.jpg" alt="Vista aérea de uma crista rochosa cercada de nuvens" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker" data-content-key="expedicoes-realizadas.card2_kicker">DOIS CUMES, MIL MEMÓRIAS</span><span class="memory-title" data-content-key="expedicoes-realizadas.card2_title">Camapuã e Tucum</span><span class="memory-description"><span data-content-key="expedicoes-realizadas.card2_date">22 e 23 de junho</span><span class="memory-year" data-content-key="expedicoes-realizadas.card2_year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
+          <li><button class="memory-card" data-memory="2" aria-label="Ver registros da expedição: Trekking do Condoriri"><img data-content-key="expedicoes-realizadas.card3_photo" data-content-type="image" src="assets/expedicoes/03/capa.jpg" alt="Caminhante observando as montanhas no horizonte" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker" data-content-key="expedicoes-realizadas.card3_kicker">ENTRE GIGANTES E SILÊNCIOS</span><span class="memory-title" data-content-key="expedicoes-realizadas.card3_title">Trekking do Condoriri</span><span class="memory-description"><span data-content-key="expedicoes-realizadas.card3_date">05 a 15 de julho</span><span class="memory-year" data-content-key="expedicoes-realizadas.card3_year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
+          <li><button class="memory-card" data-memory="3" aria-label="Ver registros da expedição: Pico dos Marins"><img data-content-key="expedicoes-realizadas.card4_photo" data-content-type="image" src="assets/expedicoes/04/capa.jpg" alt="Montanha rochosa com vegetação entre nuvens" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker" data-content-key="expedicoes-realizadas.card4_kicker">ACIMA DO COTIDIANO</span><span class="memory-title" data-content-key="expedicoes-realizadas.card4_title">Pico dos Marins</span><span class="memory-description"><span data-content-key="expedicoes-realizadas.card4_date">13 e 14 de setembro</span><span class="memory-year" data-content-key="expedicoes-realizadas.card4_year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
+          <li><button class="memory-card" data-memory="4" aria-label="Ver registros da expedição: Morro do Couto e Pedra Altar"><img data-content-key="expedicoes-realizadas.card5_photo" data-content-type="image" src="assets/expedicoes/05/capa.jpg" alt="Mochileiros diante de uma montanha nevada" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker" data-content-key="expedicoes-realizadas.card5_kicker">CAMINHOS QUE FICAM</span><span class="memory-title" data-content-key="expedicoes-realizadas.card5_title">Morro do Couto e Pedra Altar</span><span class="memory-description"><span data-content-key="expedicoes-realizadas.card5_date">20 e 21 de setembro</span><span class="memory-year" data-content-key="expedicoes-realizadas.card5_year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
+          <li><button class="memory-card" data-memory="5" aria-label="Ver registros da expedição: Monte Roraima"><img data-content-key="expedicoes-realizadas.card6_photo" data-content-type="image" src="assets/expedicoes/06/capa.jpg" alt="Caminhante de vermelho em uma encosta diante de montanhas nevadas" loading="lazy" decoding="async" width="600" height="800"><span class="memory-copy"><span class="memory-kicker" data-content-key="expedicoes-realizadas.card6_kicker">ALÉM DO HORIZONTE</span><span class="memory-title" data-content-key="expedicoes-realizadas.card6_title">Monte Roraima</span><span class="memory-description"><span data-content-key="expedicoes-realizadas.card6_date">12 a 21 de dezembro</span><span class="memory-year" data-content-key="expedicoes-realizadas.card6_year">2025</span></span></span><span class="memory-arrow" aria-hidden="true">↗</span></button></li>
         </ul>
-        <div class="memory-footer"><p>Memórias do caminho <span aria-hidden="true">—</span> explore cada expedição</p><div class="memory-controls"><button type="button" data-memory-direction="-1" aria-label="Ver fotografias anteriores" aria-controls="memory-track">←</button><button type="button" data-memory-direction="1" aria-label="Ver próximas fotografias" aria-controls="memory-track">→</button></div></div>
+        <div class="memory-footer"><p>Blog Pyrenaica <span aria-hidden="true">—</span> explore as publicações</p><div class="memory-controls"><button type="button" data-memory-direction="-1" aria-label="Publicações anteriores" aria-controls="memory-track">←</button><button type="button" data-memory-direction="1" aria-label="Próximas publicações" aria-controls="memory-track">→</button></div></div>
       </div>
+      <p id="blog-empty" hidden>Em breve, novas publicações da Pyrenaica.</p>
     </section>
-    <section class="manifesto"><div class="manifesto-image parallax" data-speed="0.12"></div><div class="manifesto-shade"></div><div class="manifesto-content reveal"><p class="eyebrow light">MENOS PRESSA. MAIS PRESENÇA.</p><h2>Algumas experiências<br>não cabem em uma foto.<br><em>Mas ficam em você.</em></h2><span class="small-star">✳</span><p>Esse é o espírito Pyrenaica.</p></div></section>
-    <section class="photography section" id="olhar" aria-labelledby="photo-gallery-title">
+    <section class="manifesto" data-managed-section="manifesto"><div class="manifesto-image parallax" data-content-key="manifesto.photo" data-content-type="image" data-speed="0.12"></div><div class="manifesto-shade"></div><div class="manifesto-content reveal"><p class="eyebrow light" data-content-key="manifesto.eyebrow">MENOS PRESSA. MAIS PRESENÇA.</p><h2 data-content-key="manifesto.title">Algumas experiências<br>não cabem em uma foto.<br><em>Mas ficam em você.</em></h2><span class="small-star">✳</span><p data-content-key="manifesto.description">Esse é o espírito Pyrenaica.</p></div></section>
+    <section class="photography section" id="olhar" data-managed-section="fotografia" aria-labelledby="photo-gallery-title">
       <div class="section-heading reveal">
         <div>
-          <p class="eyebrow">05 — UM OLHAR PYRENAICA</p>
-          <h2 id="photo-gallery-title">A paisagem encontra<br>a <em>memória.</em></h2>
+          <p class="eyebrow" data-content-key="fotografia.eyebrow">05 — UM OLHAR PYRENAICA</p>
+          <h2 id="photo-gallery-title" data-content-key="fotografia.title">A paisagem encontra<br>a <em>memória.</em></h2>
         </div>
-        <p>A fotografia faz parte da nossa história.<br>Um convite para observar com mais atenção.</p>
+        <p data-content-key="fotografia.description">A fotografia faz parte da nossa história.<br>Um convite para observar com mais atenção.</p>
       </div>
       <div class="photo-grid" role="group" aria-label="Galeria de fotografias das expedições">
-        <button class="photo-card photo-card--feature reveal" type="button" data-photo data-caption="01 — O CAMINHO SE ABRE" aria-label="Ampliar fotografia: caminhante atravessando um vale de montanha">
-          <img src="assets/fotos/1753047330532.jpg" alt="Caminhante atravessando um vale sob montanhas nevadas" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="photo-caption">01 — O CAMINHO SE ABRE <b aria-hidden="true">↗</b></span>
-        </button>
-        <button class="photo-card reveal" type="button" data-photo data-caption="02 — PEDRA E SILÊNCIO" aria-label="Ampliar fotografia: cume rochoso sob nuvens">
-          <img src="assets/fotos/IMG_5113.jpg" alt="Cume rochoso sob nuvens" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="photo-caption">02 — PEDRA E SILÊNCIO <b aria-hidden="true">↗</b></span>
-        </button>
-        <button class="photo-card reveal" type="button" data-photo data-caption="03 — PARTILHAR A TRAVESSIA" aria-label="Ampliar fotografia: grupo caminhando ao pé das montanhas">
-          <img src="assets/fotos/IMG_6426.jpg" alt="Grupo caminhando em campo aberto ao pé das montanhas" loading="lazy" decoding="async" width="800" height="1200">
-          <span class="photo-caption">03 — PARTILHAR A TRAVESSIA <b aria-hidden="true">↗</b></span>
-        </button>
-        <button class="photo-card photo-card--wide reveal" type="button" data-photo data-caption="04 — A PAISAGEM POR INTEIRO" aria-label="Ampliar fotografia: caminhantes diante de uma paisagem de altitude">
-          <img src="assets/fotos/Imagem%20do%20WhatsApp%20de%202025-10-10%20%C3%A0(s)%2015.25.41_766dab5a.jpg" alt="Caminhantes diante de uma paisagem de altitude" loading="lazy" decoding="async" width="800" height="1200">
-          <span class="photo-caption">04 — A PAISAGEM POR INTEIRO <b aria-hidden="true">↗</b></span>
-        </button>
-        <button class="photo-card reveal" type="button" data-photo data-caption="05 — ACIMA DAS NUVENS" aria-label="Ampliar fotografia: montanhistas sobre uma crista em meio à névoa">
-          <img src="assets/fotos/IMG_7789.JPG" alt="Montanhistas sobre uma crista em meio à névoa" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="photo-caption">05 — ACIMA DAS NUVENS <b aria-hidden="true">↗</b></span>
-        </button>
-        <button class="photo-card reveal" type="button" data-photo data-caption="06 — UMA PAUSA NO HORIZONTE" aria-label="Ampliar fotografia: caminhante em uma encosta aberta">
-          <img src="assets/fotos/IMG_1284(5).jpg" alt="Caminhante em uma encosta aberta diante das montanhas" loading="lazy" decoding="async" width="1200" height="800">
-          <span class="photo-caption">06 — UMA PAUSA NO HORIZONTE <b aria-hidden="true">↗</b></span>
-        </button>
-        <button class="photo-card photo-card--wide reveal" type="button" data-photo data-caption="07 — O MUNDO AOS PÉS" aria-label="Ampliar fotografia: passos sobre uma rocha com montanhas ao fundo">
-          <img src="assets/fotos/IMG_9980.JPG" alt="Passos sobre uma rocha com montanhas ao fundo" loading="lazy" decoding="async" width="800" height="1200">
-          <span class="photo-caption">07 — O MUNDO AOS PÉS <b aria-hidden="true">↗</b></span>
-        </button>
+        <a class="photo-card photo-card--feature reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="1" aria-label="Ver no Instagram: caminhante atravessando um vale de montanha">
+          <img data-content-key="fotografia.photo1" data-content-type="image" src="assets/fotos/1753047330532.jpg" alt="Caminhante atravessando um vale sob montanhas nevadas" loading="lazy" decoding="async" width="1200" height="800">
+          <span class="photo-caption"><span data-content-key="fotografia.caption1">01 — O CAMINHO SE ABRE</span> <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="photo-card reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="2" aria-label="Ver no Instagram: cume rochoso sob nuvens">
+          <img data-content-key="fotografia.photo2" data-content-type="image" src="assets/fotos/IMG_5113.jpg" alt="Cume rochoso sob nuvens" loading="lazy" decoding="async" width="1200" height="800">
+          <span class="photo-caption"><span data-content-key="fotografia.caption2">02 — PEDRA E SILÊNCIO</span> <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="photo-card reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="3" aria-label="Ver no Instagram: grupo caminhando ao pé das montanhas">
+          <img data-content-key="fotografia.photo3" data-content-type="image" src="assets/fotos/IMG_6426.jpg" alt="Grupo caminhando em campo aberto ao pé das montanhas" loading="lazy" decoding="async" width="800" height="1200">
+          <span class="photo-caption"><span data-content-key="fotografia.caption3">03 — PARTILHAR A TRAVESSIA</span> <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="photo-card photo-card--wide reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="4" aria-label="Ver no Instagram: caminhantes diante de uma paisagem de altitude">
+          <img data-content-key="fotografia.photo4" data-content-type="image" src="assets/fotos/Imagem%20do%20WhatsApp%20de%202025-10-10%20%C3%A0(s)%2015.25.41_766dab5a.jpg" alt="Caminhantes diante de uma paisagem de altitude" loading="lazy" decoding="async" width="800" height="1200">
+          <span class="photo-caption"><span data-content-key="fotografia.caption4">04 — A PAISAGEM POR INTEIRO</span> <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="photo-card reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="5" aria-label="Ver no Instagram: montanhistas sobre uma crista em meio à névoa">
+          <img data-content-key="fotografia.photo5" data-content-type="image" src="assets/fotos/IMG_7789.JPG" alt="Montanhistas sobre uma crista em meio à névoa" loading="lazy" decoding="async" width="1200" height="800">
+          <span class="photo-caption"><span data-content-key="fotografia.caption5">05 — ACIMA DAS NUVENS</span> <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="photo-card reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="6" aria-label="Ver no Instagram: caminhante em uma encosta aberta">
+          <img data-content-key="fotografia.photo6" data-content-type="image" src="assets/fotos/IMG_1284(5).jpg" alt="Caminhante em uma encosta aberta diante das montanhas" loading="lazy" decoding="async" width="1200" height="800">
+          <span class="photo-caption"><span data-content-key="fotografia.caption6">06 — UMA PAUSA NO HORIZONTE</span> <b aria-hidden="true">↗</b></span>
+        </a>
+        <a class="photo-card photo-card--wide reveal" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer" data-instagram-photo="7" aria-label="Ver no Instagram: passos sobre uma rocha com montanhas ao fundo">
+          <img data-content-key="fotografia.photo7" data-content-type="image" src="assets/fotos/IMG_9980.JPG" alt="Passos sobre uma rocha com montanhas ao fundo" loading="lazy" decoding="async" width="800" height="1200">
+          <span class="photo-caption"><span data-content-key="fotografia.caption7">07 — O MUNDO AOS PÉS</span> <b aria-hidden="true">↗</b></span>
+        </a>
       </div>
-      <p class="photo-note">Sete fotografias, muitos caminhos. Abra uma imagem para percorrer o acervo.</p>
+      <p class="photo-note" data-content-key="fotografia.note">Sete fotografias, muitos caminhos. Abra uma imagem para percorrer o acervo.</p>
     </section>
-    <section class="instagram-section section" aria-labelledby="instagram-title">
-      <div class="reveal"><p class="eyebrow">NOS ENCONTRAMOS NO CAMINHO</p><h2 id="instagram-title">A aventura continua<br>no <em>Instagram.</em></h2></div>
-      <div class="instagram-copy reveal"><p>Fotografias, histórias e novos caminhos. Acompanhe o olhar da Pyrenaica para além das expedições.</p><a class="instagram-handle" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer">@pyrenaicaofficial <span>↗</span></a><span class="instagram-caption">Conheça o perfil e acompanhe as novidades.</span></div>
+    <section class="instagram-section section" data-managed-section="instagram" aria-labelledby="instagram-title">
+      <div class="reveal"><p class="eyebrow" data-content-key="instagram.eyebrow">NOS ENCONTRAMOS NO CAMINHO</p><h2 id="instagram-title" data-content-key="instagram.title">A aventura continua<br>no <em>Instagram.</em></h2></div>
+      <div class="instagram-copy reveal"><p data-content-key="instagram.description">Fotografias, histórias e novos caminhos. Acompanhe o olhar da Pyrenaica para além das expedições.</p><a class="instagram-handle" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer">@pyrenaicaofficial <span>↗</span></a><span class="instagram-caption">Conheça o perfil e acompanhe as novidades.</span></div>
     </section>
-    <section class="contact section" id="contato"><p class="eyebrow light reveal">A MONTANHA É UM CONVITE.</p><h2 class="reveal">Vamos encontrar<br><span class="contact-title-highlight">o seu próximo <em>caminho?</em></span></h2><a class="button ochre reveal" href="https://wa.me/5541988116253" target="_blank" rel="noopener noreferrer">Converse pelo WhatsApp <span>↗</span></a><p class="contact-note">Conte para a gente qual experiência você procura.</p><a class="contact-instagram" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer">Acompanhe também no Instagram ↗</a><span class="contour contour-one"></span><span class="contour contour-two"></span></section>
+    <section class="contact section" id="contato" data-managed-section="contato"><p class="eyebrow light reveal" data-content-key="contato.eyebrow">A MONTANHA É UM CONVITE.</p><h2 class="reveal" data-content-key="contato.title">Vamos encontrar<br><span class="contact-title-highlight">o seu próximo <em>caminho?</em></span></h2><a class="button ochre reveal" href="https://wa.me/5541988116253" target="_blank" rel="noopener noreferrer"><span data-content-key="contato.button">Converse pelo WhatsApp</span> <span aria-hidden="true">↗</span></a><p class="contact-note" data-content-key="contato.description">Conte para a gente qual experiência você procura.</p><a class="contact-instagram" href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer">Acompanhe também no Instagram ↗</a><span class="contour contour-one"></span><span class="contour contour-two"></span></section>
   </main>
   <footer><a class="brand footer-brand" href="#inicio" aria-label="Pyrenaica Expedições, início"><img src="assets/logo_white.png" alt="" width="160" height="57"></a><p>Contemplar, vivenciar e respeitar.</p><a href="https://www.instagram.com/pyrenaicaofficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><small>© <span id="year">2026</span> Pyrenaica Expedições</small></footer>
   <a class="whatsapp-float" hidden href="https://wa.me/5541988116253" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp (abre em nova aba)"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.4 7.8L3 21l1.5-4.8A9 9 0 1 1 21 11.5Z"/><path d="M8 7.5c.4 4.2 2.4 6.2 6.5 7l1.3-1.8-2.4-1.3-1 1c-1.2-.6-2.2-1.6-2.8-2.8l1-1L9.3 6.5Z"/></svg><span>Vamos conversar?</span></a>
@@ -152,37 +150,33 @@
   </dialog>
   <dialog id="about-dialog" class="content-modal" aria-labelledby="about-dialog-title">
     <button class="dialog-close" aria-label="Fechar detalhes sobre a Pyrenaica">×</button>
-    <div class="content-modal-heading"><p class="eyebrow">QUEM SOMOS</p><h2 id="about-dialog-title">A inspiração da Pyrenaica</h2></div>
+    <div class="content-modal-heading"><p class="eyebrow">QUEM SOMOS</p><h2 id="about-dialog-title" data-content-key="quem-somos.modal_title">A inspiração da Pyrenaica</h2></div>
     <div class="experience-story about-story">
-      <p>Você conhece aquela “cabrinha” que sobe paredões de pedra com uma facilidade que dá inveja a qualquer montanhista? É dela que vem o nosso nome e inspiração! A cabra-montês (<em>Capra pyrenaica</em>) é nossa mascote. O jeito como ela se move entre as rochas, com equilíbrio e firmeza a cada passo, inspirou a identidade da Pyrenaica Expedições.</p>
+      <p data-content-key="quem-somos.modal_intro">Você conhece aquela “cabrinha” que sobe paredões de pedra com uma facilidade que dá inveja a qualquer montanhista? É dela que vem o nosso nome e inspiração! A cabra-montês (<em>Capra pyrenaica</em>) é nossa mascote. O jeito como ela se move entre as rochas, com equilíbrio e firmeza a cada passo, inspirou a identidade da Pyrenaica Expedições.</p>
       <figure class="about-goat-photo">
-        <img src="assets/fotos/quem-somos/vero_fasching-mountains-8027230.jpg" alt="Cabra-montês sobre uma encosta rochosa diante de montanhas" width="5184" height="3456" loading="lazy" decoding="async">
+        <img data-content-key="quem-somos.modal_goat_photo" data-content-type="image" src="assets/fotos/quem-somos/vero_fasching-mountains-8027230.jpg" alt="Cabra-montês sobre uma encosta rochosa diante de montanhas" width="5184" height="3456" loading="lazy" decoding="async">
         <figcaption>Cabra-montês nos Pireneus · Foto: <a href="https://pixabay.com/photos/mountains-mountain-goat-ibex-8027230/" target="_blank" rel="noopener noreferrer">Vero Fasching / Pixabay</a></figcaption>
       </figure>
-      <p>Tem muito do nosso jeito de caminhar aí também: com atenção ao terreno, respeito ao próprio ritmo e tempo para apreciar a paisagem.</p>
+      <p data-content-key="quem-somos.modal_path">Tem muito do nosso jeito de caminhar aí também: com atenção ao terreno, respeito ao próprio ritmo e tempo para apreciar a paisagem.</p>
       <p>Tendo as montanhas em sua natureza, ela é a nossa inspiração!</p>
       <div class="about-founder">
         <div class="about-founder-copy">
-          <h3>Gustavo Jordaky</h3>
-          <p>Fundador da Pyrenaica, guia e fotógrafo. Nascido em São Paulo, mas curitibano de coração, é fotógrafo e guia de turismo de montanha.</p>
-          <p>Na área da fotografia, realizou projetos de destaque na cidade de Curitiba e diversas exposições fotográficas.</p>
-          <p>Montanhista desde 2010, atua profissionalmente com turismo de aventura e montanhismo desde 2017.</p>
-          <p>Tem vasta experiência na Serra do Mar Paranaense e na Serra da Mantiqueira, além de anos seguidos realizando expedições de trekking e alta montanha nos Andes Bolivianos.</p>
-          <p>Sente-se realizado por unir duas de suas paixões — a fotografia e o montanhismo — em sua profissão, ajudar pessoas a realizar objetivos e sonhos e eternizar momentos únicos em seus registros fotográficos.</p>
+          <h3 data-content-key="quem-somos.founder_name">Gustavo Jordaky</h3>
+          <div class="about-founder-bio" data-content-key="quem-somos.founder_bio" data-content-type="paragraphs"><p>Fundador da Pyrenaica, guia e fotógrafo. Nascido em São Paulo, mas curitibano de coração, é fotógrafo e guia de turismo de montanha.</p><p>Na área da fotografia, realizou projetos de destaque na cidade de Curitiba e diversas exposições fotográficas.</p><p>Montanhista desde 2010, atua profissionalmente com turismo de aventura e montanhismo desde 2017.</p><p>Tem vasta experiência na Serra do Mar Paranaense e na Serra da Mantiqueira, além de anos seguidos realizando expedições de trekking e alta montanha nos Andes Bolivianos.</p><p>Sente-se realizado por unir duas de suas paixões — a fotografia e o montanhismo — em sua profissão, ajudar pessoas a realizar objetivos e sonhos e eternizar momentos únicos em seus registros fotográficos.</p></div>
         </div>
         <figure class="about-founder-portrait">
-          <img src="assets/fotos/quem-somos/image6.jpg" alt="Gustavo Jordaky em uma expedição nos Andes, usando o boné da Pyrenaica" width="1482" height="1999" loading="lazy" decoding="async">
+          <img data-content-key="quem-somos.modal_founder_photo" data-content-type="image" src="assets/fotos/quem-somos/image6.jpg" alt="Gustavo Jordaky em uma expedição nos Andes, usando o boné da Pyrenaica" width="1482" height="1999" loading="lazy" decoding="async">
           <figcaption>Gustavo Jordaky em expedição</figcaption>
         </figure>
       </div>
       <figure class="about-group-photo">
-        <img src="assets/fotos/quem-somos/image4.jpg" alt="Grupo de montanhistas reunido no cume ao entardecer" width="1200" height="1600" loading="lazy" decoding="async">
+        <img data-content-key="quem-somos.modal_group_photo" data-content-type="image" src="assets/fotos/quem-somos/image4.jpg" alt="Grupo de montanhistas reunido no cume ao entardecer" width="1200" height="1600" loading="lazy" decoding="async">
         <figcaption>Experiências compartilhadas pelo caminho</figcaption>
       </figure>
     </div>
   </dialog>
   <dialog id="route-dialog" class="content-modal route-dialog" aria-labelledby="route-dialog-title">
-    <button class="dialog-close" aria-label="Fechar detalhes do roteiro">×</button>
+    <button type="button" class="dialog-close" aria-label="Fechar detalhes do roteiro">×</button>
     <figure class="route-cover">
       <img id="route-cover-image" alt="" width="1600" height="900">
       <div class="route-cover-copy">
@@ -197,30 +191,33 @@
         <p class="route-date" id="route-date"></p>
       </div>
     </figure>
+    <div class="route-modal-toolbar">
+      <nav class="route-section-nav" aria-label="Navegar pelas seções do roteiro">
+        <a href="#route-panel-about">Sobre</a>
+        <a href="#route-panel-days">Dia a dia</a>
+        <a href="#route-panel-investment">Investimento</a>
+        <a href="#route-panel-gear">O que levar</a>
+        <a href="#route-panel-faq">Perguntas frequentes</a>
+        <a href="#route-panel-departures">Próximas saídas</a>
+        <a href="#route-panel-info">Informações</a>
+        <a href="#route-panel-difficulty">Preparação</a>
+        <a href="#route-panel-gallery">Fotos</a>
+      </nav>
+    </div>
     <p class="route-intro route-lead" id="route-intro"></p>
     <div class="route-details" id="route-details"></div>
     <a class="button dark route-contact" id="route-whatsapp" href="https://wa.me/5541988116253" target="_blank" rel="noopener noreferrer">Tire suas dúvidas pelo WhatsApp <span>↗</span></a>
   </dialog>
   <dialog id="memory-dialog" class="content-modal" aria-labelledby="memory-dialog-title">
-    <button class="dialog-close" aria-label="Fechar expedição">×</button>
+    <button class="dialog-close" aria-label="Fechar publicação">×</button>
     <div class="content-modal-heading"><p class="eyebrow" id="memory-date"></p><h2 id="memory-dialog-title"></h2></div>
     <div class="memory-dialog-body">
       <img class="memory-cover-image" id="memory-cover" alt="">
-      <p class="eyebrow memory-gallery-label">MEMÓRIAS DA EXPEDIÇÃO</p>
+      <p class="eyebrow memory-gallery-label">BLOG PYRENAICA</p>
+      <p id="memory-excerpt" hidden></p>
       <div id="memory-story"></div>
-      <h3>Olhares pelo caminho</h3><div class="memory-gallery" id="memory-gallery"></div>
+      <h3 id="memory-gallery-heading">Olhares pelo caminho</h3><div class="memory-gallery" id="memory-gallery"></div>
       <div id="memory-film" hidden><h3>O caminho em movimento</h3><video id="memory-video" controls playsinline preload="none"></video></div>
-    </div>
-  </dialog>
-  <dialog id="photo-dialog" aria-label="Galeria de fotografias da Pyrenaica">
-    <button class="dialog-close" aria-label="Fechar galeria">×</button>
-    <div class="photo-viewer">
-      <button class="photo-viewer-arrow" id="photo-previous" type="button" aria-label="Fotografia anterior"><span aria-hidden="true">←</span></button>
-      <figure class="photo-viewer-image">
-        <img id="expanded-photo" alt="">
-        <figcaption class="photo-viewer-caption"><span id="photo-count" aria-live="polite">01 / 09</span><p id="photo-caption">Acervo Pyrenaica Expedições</p></figcaption>
-      </figure>
-      <button class="photo-viewer-arrow" id="photo-next" type="button" aria-label="Próxima fotografia"><span aria-hidden="true">→</span></button>
     </div>
   </dialog>
 </body>

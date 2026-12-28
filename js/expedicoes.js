@@ -146,3 +146,84 @@ const archiveEntries = [
         "cover": "assets/expedicoes/06/capa.jpg"
     }
 ];
+
+// Sincroniza os dados editáveis do carrossel com o conteúdo usado no modal.
+const managedCopy = window.PYRENAICA_CONTENT?.sectionContent || {};
+archiveEntries.forEach((entry, index) => {
+    const cardNumber = index + 1;
+    const prefix = `expedicoes-realizadas.card${cardNumber}_`;
+    entry.name = managedCopy[`${prefix}title`] || entry.name;
+    entry.date = managedCopy[`${prefix}date`] || entry.date;
+    entry.cover = managedCopy[`${prefix}photo`] || entry.cover;
+    const story = managedCopy[`${prefix}modal_story`];
+    if (typeof story === 'string') entry.story = story.split(/\n\s*\n/).map(text => text.trim()).filter(Boolean);
+    entry.photos = entry.photos.map((photo, photoIndex) => {
+        const photoNumber = photoIndex + 1;
+        return {
+            file: managedCopy[`${prefix}modal_photo${photoNumber}`] || photo.file,
+            caption: managedCopy[`${prefix}modal_caption${photoNumber}`] || photo.caption
+        };
+    });
+    entry.video = managedCopy[`${prefix}modal_video`] ?? entry.video ?? '';
+});
+
+// Quando o PHP está disponível, os cards e os artigos vêm do painel do blog.
+if (Array.isArray(window.PYRENAICA_CONTENT?.blogPosts)) {
+    const posts = window.PYRENAICA_CONTENT.blogPosts;
+    archiveEntries.splice(0, archiveEntries.length, ...posts.map(post => ({
+        id: post.id,
+        name: post.title,
+        date: post.publication_date,
+        kicker: post.kicker,
+        cover: post.cover_path,
+        excerpt: post.excerpt,
+        story: String(post.body || '').split(/\n\s*\n/).map(text => text.trim()).filter(Boolean),
+        photos: Array.isArray(post.gallery) ? post.gallery.filter(photo => photo.file) : [],
+        video: post.video_path
+    })));
+    const track = document.querySelector('#memory-track');
+    if (track) {
+        const cards = archiveEntries.map((entry, index) => {
+            const item = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'memory-card';
+            button.dataset.memory = String(index);
+            button.setAttribute('aria-label', `Ler publicação: ${entry.name}`);
+            if (entry.cover) {
+                const image = document.createElement('img');
+                image.src = entry.cover;
+                image.alt = '';
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                image.width = 600;
+                image.height = 800;
+                button.append(image);
+            }
+            const copy = document.createElement('span');
+            copy.className = 'memory-copy';
+            const kicker = document.createElement('span');
+            kicker.className = 'memory-kicker';
+            kicker.textContent = entry.kicker || 'BLOG PYRENAICA';
+            const title = document.createElement('span');
+            title.className = 'memory-title';
+            title.textContent = entry.name;
+            const date = document.createElement('span');
+            date.className = 'memory-description';
+            date.textContent = entry.date || '';
+            copy.append(kicker, title, date);
+            const arrow = document.createElement('span');
+            arrow.className = 'memory-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '↗';
+            button.append(copy, arrow);
+            item.append(button);
+            return item;
+        });
+        track.replaceChildren(...cards);
+        const carousel = track.closest('.memories-carousel');
+        if (carousel) carousel.hidden = cards.length === 0;
+        const empty = document.querySelector('#blog-empty');
+        if (empty) empty.hidden = cards.length !== 0;
+    }
+}
